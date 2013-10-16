@@ -2,7 +2,7 @@
 
 首先需要安装`edp`，命令是`npm install -g edp`，命令执行完毕之后，通过运行`edp --version`检查是否安装成功。
 
-### 安装riaproject扩展
+### 安装edp的riaproject扩展
 
 ```bash
 git clone https://github.com/ecomfe/edpx-ria.git
