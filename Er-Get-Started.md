@@ -64,6 +64,36 @@ HelloWorldView.prototype = {
   ...
 ```
 
+上边的demo中，Table的数据是由`uiProperties.table.datasource`（Crumb是使用`path`，具体参考`esui`的[demo](https://github.com/ecomfe/esui/tree/master/demo)）来初始化的，如果Table初始化的数据需要异步获取，则可以将数据写入`Model.prototype.datasource`，然后去掉`uiProperties.table.datasource`字段。
+
+```javascript
+    //src/hello/HelloWorldModel.js
+    var datasource = require( 'er/datasuorce' );
+    ...
+    function HelloWorldModel() {
+        Model.apply( this, arguments );
+    }
+
+    HelloWorldModel.prototype = {
+        // datasource不能是空对象，否则Model的处理逻辑有问题
+        datasource: {
+            tableData: datasource.remote(url,{
+                method: 'POST',
+                data: {'key': 'value'}
+            })
+        }
+    };
+```
+
+我们还要在对应子模块下的html中加入一个替换标志`data-ui-*:@ModelProAttr`，这样UIView的处理过程中`Model.datasource.tableData`才会作为options出现，但是最后会用`UIView.uiProperties`覆盖一次，所以不要出现`uiProperties.table.datasource`字段Model初始化才有效。这个规则在`ef/doc/UIView.md`里边有说明，但是写错了，`datasource`属性的值应该是`this.model.get('users')`。
+
+```javascript
+    //src/hello/HelloWorld.tpl.html
+    <div data-ui="type:Table;id:table;datasource:@tableData"></div>
+```
+
+`Model.prototype.datasource`的数据类型会影响到数据最后将被如何使用，具体请查阅`er/datasource.js`的方法和`er/Model`中`datasource`对象的一大片注释
+
 更多控件的使用方式可以参考`esui`的[demo](https://github.com/ecomfe/esui/tree/master/demo)
 
 ### 数据模拟
