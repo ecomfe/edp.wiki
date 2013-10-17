@@ -87,8 +87,8 @@ HelloWorldView.prototype = {
 
 我们还要在对应子模块下的html中加入一个替换标志`data-ui-*:@ModelProAttr`，这样UIView的处理过程中`Model.datasource.tableData`才会作为options出现，但是最后会用`UIView.uiProperties`覆盖一次，所以不要出现`uiProperties.table.datasource`字段Model初始化才有效。这个规则在`ef/doc/UIView.md`里边有说明，但是写错了，`datasource`属性的值应该是`this.model.get('users')`。
 
-```javascript
-    //src/hello/HelloWorld.tpl.html
+```html
+    <!-- src/hello/HelloWorld.tpl.html -->
     <div data-ui="type:Table;id:table;datasource:@tableData"></div>
 ```
 
