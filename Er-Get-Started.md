@@ -64,6 +64,8 @@ HelloWorldView.prototype = {
   ...
 ```
 
+### esui数据初始化
+
 上边的demo中，Table的数据是由`uiProperties.table.datasource`（Crumb是使用`path`，具体参考`esui`的[demo](https://github.com/ecomfe/esui/tree/master/demo)）来初始化的，如果Table初始化的数据需要异步获取，则可以将数据写入`Model.prototype.datasource`，然后去掉`uiProperties.table.datasource`字段。
 
 ```javascript
