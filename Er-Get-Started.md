@@ -94,8 +94,71 @@ HelloWorldView.prototype = {
     <div data-ui="type:Table;id:table;datasource:@tableData"></div>
 ```
 
-`Model.prototype.datasource`的数据类型会影响到数据最后将被如何使用，具体请查阅`er/datasource.js`的方法和`er/Model`中`datasource`对象的一大片注释
+`er/datasource.js`有两个常用的方法`constant`和`remote`，可用于设置`Model.datasource`。而`Model.prototype.datasource`的数据类型会影响到数据是如何进行配置的。静态数据的配置，并行、串行和嵌套的ajax方法如下。
+```javascript
+    /* 使用datasource对象配置静态数据 */
+    HelloWorldModel.prototype = {
+        // datasource不能是空对象，否则Model的处理逻辑有问题
+        datasource: {
+            //constant返回的是一个获取数据的函数，在model实例化后被执行
+            path: datasource.constant([
+                {
+                    text: 'hello',
+                    href: ''
+                },
+                {
+                    text: 'helloworld',
+                    href: ''
+                },
+            ]),
 
+            status: datasource.constant({
+                'new': '待审批',
+                'pass': '预审批完成',
+                'reject': '已拒绝'
+            })
+        }
+    };
+
+    /* model.datasource串行配置数据 */
+    HelloWorldModel.prototype = {
+        // 通过一个数组来设置datasource将会串行配置数据
+        datasource: [
+            { 'config': require( './datasource' ).constant( 'config' ) },
+            // remote方法会返回一个发起ajax请求的函数，在model实例化后被执行，这个函数再返回一个promise对象
+            { 'list': require( './datasource' ).remote( '/model/list' ) },
+            // 可以传入model进行一些自定义的处理
+            { 
+                 'personal': function ( model ) {
+                     return datasource.remote( '/model/something' )().done( function ( result ) ) {
+                         // 已经可以读取list的值
+                         var list = model.get( 'list' );
+                         model.set( 'attr', result.attr, { slient: true } );
+                         return result;
+                     });
+                 }
+            }
+        ]
+    };
+
+    /* model.datasource并行配置数据 */
+    HelloWorldModel.prototype = {
+        // datasource不能是空对象，否则Model的处理逻辑有问题
+        // 通过一个对象来设置datasource将会并行配置数据
+        datasource: {
+            'config': require('./datasource').remote('/model/config'),
+            'personal': function ( model ) {
+                 return datasource.remote( '/model/something' )().done( function ( result ) ) {
+                     console.log( model.get( 'config' ) );          // undefinded
+                     model.set( 'attr', result.attr, { slient: true } );
+                     return result;
+                 });
+            }
+        }
+    };
+
+    // 未完
+```
 更多控件的使用方式可以参考`esui`的[demo](https://github.com/ecomfe/esui/tree/master/demo)
 
 ### 数据模拟
