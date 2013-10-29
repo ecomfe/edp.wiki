@@ -96,6 +96,7 @@ HelloWorldView.prototype = {
 
 ### model数据配置
 `er/datasource.js`有两个常用的方法`constant`和`remote`，可用于设置`Model.datasource`。而`Model.prototype.datasource`的数据类型会影响到数据是如何进行配置的。静态数据的配置，并行、串行和嵌套的ajax方法如下。
+
 使用`datasource对象`配置静态数据：
 ```javascript
     HelloWorldModel.prototype = {
