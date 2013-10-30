@@ -87,12 +87,14 @@ HelloWorldView.prototype = {
     };
 ```
 
-我们还要在对应子模块下的html中加入一个替换标志`data-ui-*:@ModelProAttr`，这样UIView的处理过程中`Model.datasource.tableData`才会作为options出现，但是最后会用`UIView.uiProperties`覆盖一次，所以不要出现`uiProperties.table.datasource`字段Model初始化才有效。这个规则在`ef/doc/UIView.md`里边有说明，但是写错了，`datasource`属性的值应该是`this.model.get('users')`。
+我们还要在对应子模块下的html中加入一个替换标志`data-ui-*:@ModelPrototypeAttribute`，这样UIView的处理过程中`Model.datasource.tableData`才会作为options出现，但是最后会用`UIView.uiProperties`覆盖一次，所以`uiProperties.table`中`datasource`字段不要出现，Model初始化才有效。这个替换规则在`ef/doc/UIView.md`里边有说明，但是写错了，`datasource`属性的值应该是`this.model.get('users')`。
 
 ```html
     <!-- src/hello/HelloWorld.tpl.html -->
     <div data-ui="type:Table;id:table;datasource:@tableData"></div>
 ```
+
+更多控件的使用方式可以参考`esui`的[demo](https://github.com/ecomfe/esui/tree/master/demo)
 
 ### model数据配置
 `er/datasource.js`有两个常用的方法`constant`和`remote`，可用于设置`Model.datasource`。而`Model.prototype.datasource`的数据类型会影响到数据是如何进行配置的。静态数据的配置，并行、串行和嵌套的ajax方法如下。
@@ -151,6 +153,7 @@ HelloWorldView.prototype = {
         // 通过一个对象来设置datasource将会并行配置数据
         datasource: {
             'config': require('./datasource').remote('/model/config'),
+            // 可以传入model进行一些自定义的处理
             'personal': function ( model ) {
                  return datasource.remote( '/model/something' )().done( function ( result ) ) {
                      console.log( model.get( 'config' ) );          // undefinded
@@ -160,10 +163,49 @@ HelloWorldView.prototype = {
             }
         }
     };
-
-    // 未完
 ```
-更多控件的使用方式可以参考`esui`的[demo](https://github.com/ecomfe/esui/tree/master/demo)
+
+`model.datasource`嵌套配置数据
+```javascript
+    HelloWorldModel.prototype = {
+        // 数组和对象进行嵌套
+        datasource: {
+            'one': [ functionOne, functionTwo, functionThree ],
+            'two': functionFour,
+            'three': [
+                { 'four': functionFive },
+                { 'five': functionSix }
+            ]
+        }
+    };
+```
+上边的代码Model将生成`two`、`four`、`five`三个属性，`one`和`three`由于是数组，在这种情况下不会成为属性名，而`one`中三个函数需要返回一个对象，之后会完整展开到Model中，对象的key将作为Model数据的属性。
+
+上术的写法都是简写，数据配置的完整写法请参考`Model.prototype.datasource`最后一部分。
+
+### 获取 URL PARAM
+
+er中URL search是使用~来分隔的，search key/value将在model实例化后被添加为model的数据。
+```javascript
+    // www.helloworld.com/#/~index=8964
+    HelloWorldModel.prototype = {
+        datasource: {
+            'data': function ( model ) {
+                 var index = model.get( 'index' );    // 8964
+                 return datasource.remote( '/model/something', {
+                     'method': 'POST',
+                     'data': { 'index': index }
+                 })().done( function ( result ) ) {
+                     return result;
+                 });
+            }
+        }
+    };
+```
+
+### er模板
+
+如果esui没有想要的控件，自己写tpl可以使用er的模板语法。具体语法请猛戳[这里](http://errorrik.com/er/doc.html#id3025187)。model的数据将暴露在模板中，在模板中直接使用属性名作为变量即可。
 
 ### 数据模拟
 
