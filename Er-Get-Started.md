@@ -185,7 +185,7 @@ HelloWorldView.prototype = {
 
 ### 获取 URL PARAM
 
-er中URL search是使用~来分隔的，search key/value将在model实例化后被添加为model的数据。
+er中URL search是使用`~`来分隔的，search key/value将在model实例化后被添加为model的数据。
 ```javascript
     // www.helloworld.com/#/~index=8964
     HelloWorldModel.prototype = {
