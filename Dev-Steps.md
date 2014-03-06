@@ -132,3 +132,5 @@ before_script:
 all:
         env EDP_LOG_SLIENT=1 jasmine-node --nohelpers .
 ```
+
+上述的文件和ut代码准备好之后，就去`http://travis-ci.org`上面配置一下即可（如果没权限的话，联系有权限的同学吧）
