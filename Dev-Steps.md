@@ -86,3 +86,49 @@ edp默认提供的一些功能在实现的过程中引入了太多的外部依�
     npm install -g edp  # 重新安装
     edp foo             # 开始测试
     ```
+
+------
+
+#### 关于UT
+
+因为相关的代码可能会被任何同学修改，为了保证代码的质量，ut是必不可少的。一般来说，我们的都是基于`jasmine`来写我们的`test case`，因此本地跑ut之前呢，记得先安装`npm i -g jasmine-node`。
+
+对于模块的目录结构来说，一般需要是这样子的，以`edp-build`为例：
+
+```bash
+edp-build/
+  .travis.yml
+  package.json
+  test/
+    Makefile
+    foo.spec.js
+    bar.spec.js
+    xxx.spec.js
+```
+
+其中`package.json`需要添加`scripts`字段：
+
+```javascript
+{
+  "scripts": {
+    "test": "make -C test"
+  }
+}
+```
+
+另外`.travis.yml`和`Makefile`的内容一般都是这样子的，改动不是很大
+
+```yaml
+language: node_js
+node_js:
+  - "0.11"
+  - "0.10"
+before_script:
+  - "npm i -g jasmine-node"
+```
+
+
+```Makefile
+all:
+        env EDP_LOG_SLIENT=1 jasmine-node --nohelpers .
+```
