@@ -58,8 +58,8 @@ edp import -h
   "edp-lint": [ "csslint", "htmlhint", "jshint" ],
   "edp-doctor": [ "doctor" ],
   "edp-minify": [ "minify" ],
-  "edp-package": [ "import", "search" ],
-  "edp-project": [ "update" ]
+  "edp-package": [ "import", "search", "update" ],
+  "edp-project": [ ]
   "edp-test": [ "test" ],
   "edp-watch": [ "watch" ],
   "edp-webserver": [ "webserver" ]
