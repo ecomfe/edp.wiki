@@ -86,9 +86,9 @@ edp import -h
 * `+` edp-lint/doc/cli/csslint.md
 * `+` edp-lint/doc/cli/htmlhint.md
 * `+` edp-lint/doc/cli/jshint.md
-* `+` edp-build/cli/csslint.js
-* `+` edp-build/cli/htmlhint.js
-* `+` edp-build/cli/jshint.js
+* `+` edp-lint/cli/csslint.js
+* `+` edp-lint/cli/htmlhint.js
+* `+` edp-lint/cli/jshint.js
 
 其它的依次类推，不再赘述
 
