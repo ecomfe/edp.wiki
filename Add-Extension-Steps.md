@@ -66,28 +66,36 @@ edp import -h
 }
 ```
 
+#### 开发的方式
+
+1. 从ecomfe里面fork对应的模块
+2. git checkout 你的repos
+3. git checkout -b issue-123
+4. git push origin issue-123
+5. 发起pull request
+
 #### edp-bcs
 
-* `+` edp-bcs/doc/cli/default.md
+* `+` edp-bcs/cli/default.md
 * `+` edp-bcs/cli/default.js
 
 #### edp-config
 
-* `+` edp-config/doc/cli/default.md
+* `+` edp-config/cli/default.md
 * `+` edp-config/cli/default.js
 
 #### edp-build
 
-* `+` edp-build/doc/cli/default.md
+* `+` edp-build/cli/default.md
 * `+` edp-build/cli/default.js
 
 #### edp-lint
 
-* `+` edp-lint/doc/cli/csslint.md
-* `+` edp-lint/doc/cli/htmlhint.md
-* `+` edp-lint/doc/cli/jshint.md
+* `+` edp-lint/cli/csslint.md
 * `+` edp-lint/cli/csslint.js
+* `+` edp-lint/cli/htmlhint.md
 * `+` edp-lint/cli/htmlhint.js
+* `+` edp-lint/cli/jshint.md
 * `+` edp-lint/cli/jshint.js
 
 其它的依次类推，不再赘述，改造的过程中，记得保证完善每个模块的UT代码，至于如何写UT，可以参考[这里](Dev-Steps#wiki-%E5%85%B3%E4%BA%8Eut)。
