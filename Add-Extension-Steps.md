@@ -108,10 +108,10 @@ edp import -h
 最简单的办法：
 
 ```
-git checkout https://github.com/ecomfe/edp-bcs.git
+git clone https://github.com/ecomfe/edp-bcs.git
 cd edp-bcs && git checkout 1.0.0-dev && npm install .
 
-git checkout https://github.com/ecomfe/edp.git
+git clone https://github.com/ecomfe/edp.git
 cd edp && git checkout 1.0.0-dev && npm install .
 npm link ../edp-bcs
 
