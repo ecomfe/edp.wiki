@@ -100,6 +100,33 @@ edp import -h
 
 其它的依次类推，不再赘述，改造的过程中，记得保证完善每个模块的UT代码，至于如何写UT，可以参考[这里](Dev-Steps#wiki-%E5%85%B3%E4%BA%8Eut)。
 
+
+### 调试模块
+
+恩，上面的内容我大概看懂了，假如我要修改的是`edp-bcs`模块，应该怎么调试呢？
+
+最简单的办法：
+
+```
+git checkout https://github.com/ecomfe/edp-bcs.git
+cd edp && git checkout 1.0.0-dev && npm install .
+
+git checkout https://github.com/ecomfe/edp.git
+cd edp && git checkout 1.0.0-dev && npm install .
+npm link ../edp-bcs
+
+最终的目录结构是这样子的
+
+work/
+  edp/
+    node_modules/
+  edp-bcs/
+    node_modules/
+```
+
+然后切换到`edp`目录，执行`node lib/cli.js bcs -h`即可。
+
+
 ### 新的模块
 
 [Dev-Steps](Dev-Steps)
