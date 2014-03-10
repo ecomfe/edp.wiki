@@ -90,7 +90,7 @@ edp import -h
 * `+` edp-lint/cli/htmlhint.js
 * `+` edp-lint/cli/jshint.js
 
-其它的依次类推，不再赘述
+其它的依次类推，不再赘述，改造的过程中，记得保证完善每个模块的UT代码，至于如何写UT，可以参考[这里](Dev-Steps#wiki-%E5%85%B3%E4%BA%8Eut)。
 
 ### 新的模块
 
