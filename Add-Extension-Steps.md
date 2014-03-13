@@ -4,38 +4,57 @@
 
 ### 使用方式
 
-升级到1.0.0版本之后，调用`edp`相关功能的时候，一般都是有如下特征的：
+调用`edp`相关功能的时候，一般都是有如下特征的：
 
 ```bash
-edp <pkg> <cmd1>[ <cmd1-sub-cmd1> <cmd1-sub-cmd1-sub-cmd2>]
+edp <cmd> [<sub-cmd> <sub-sub-cmd> ...] [arg1 arg2 ...]
 ```
-
-但是对于一些经常使用的命令，例如`install`, `import`我们也是支持的，例如：
-
-```
-edp install -h
-edp import -h
-```
-
-这些命令是在`edp/package.json`里面配置了`cmd`和`provider-package`的对应关系。例如`import`是由`edp-package`提供的，如果在执行`edp import`的时候，没有安装`edp-package`，那么会先安装好`edp-package`，然后再继续执行相关的命令。
-
-当然安装好`edp package`之后，执行`edp package import`跟执行`edp import`的功能是一样的。
-
+`<cmd>`有`builtin command`和`user command`的区分。
 
 ### 命令的执行过程
 
-当执行`edp config`的时候，`config`指的是`edp-config`这个`npm package`，默认执行的是`default`这个命令，因此开发`edp-config`的时候需要保证存在`edp-config/cli/default.js`。
+主要分为两个阶段：`Lookup Package`, `Command Execution`。
 
-当执行`edp config hello`的时候：
+**Lookup Package**
 
-* 如果没有`edp-config/cli/hello.js`，那么会执行`edp config default`，然后把`hello`当做参数传递给`default`这个命令
-* 如果存在`edp-config/cli/hello.js`，那么执行的是`hello`这个命令，没有带任何参数过去
+```javascript
+function LookupPackage( cmd, extensions ) {
+  for ( var pkg in extensions) {
+    if ( extensions[ pkg ].indexOf( cmd ) !== -1 ) {
+      // builtin command
+      return pkg;
+    }
+  }
 
-当执行`edp config hello world`的时候：
-* 如果没有`edp-config/cli/hello.js`，那么会执行`edp config default`，然后把`hello`和`world`当做参数传递给`default`这个命令
-* 如果存在`edp-config/cli/hello.js`，但是不存在`edp-config/cli/hello/world.js`，那么执行的是`hello`这个命令，把`world`当做参数传递给`hello`这个命令
-* 如果存在`edp-config/cli/hello.js`和`edp-config/cli/hello/world.js`，那么执行的是`world`这个命令，没有带任何参数过去
+  if ( extensions[ 'edp-' + cmd ] != null ) {
+    // builtin command
+    return 'edp-' + cmd;
+  }
 
+  // user command
+  return 'edpx-' + cmd;
+}
+```
+
+**Command Execution**
+
+```javascript
+function CommandExecution( pkg, args, opts ) {
+  try {
+    require( pkg );
+    var mod = FindCommandNode( require.resolve( pkg ), args );
+    if ( mod && mod.cli && mod.cli.main ) {
+      mod.cli.main( args, opts );
+    }
+  } catch( ex ) {
+    InstallFromNPM( pkg ).done( function(){
+      CommandExecution( pkg, args, opts );
+    }).fail( function(){
+      edp.log.error( "Failed to install %s", pkg );
+    });
+  }
+}
+```
 
 ### 改造已有的模块
 
@@ -66,6 +85,33 @@ edp import -h
 }
 ```
 
+#### 目录结构
+
+目录结构一般遵循这样的规范：
+
+```
+edp-foo/
+  README.md
+  package.json
+  lib/
+  cli/
+    foo.js
+    foo/
+      bar.js
+
+edpx-bar/
+  README.md
+  package.json
+  lib/
+  cli/
+    bar.js
+    bar/
+      foo.js
+```
+
+当执行`edp bar`的时候，按照`LookupPackage`的逻辑，我们会安装`edpx-bar`这个`npm package`，然后执行**默认的命令**`cli/bar.js`。同样的逻辑对于`edp foo`也适用。
+
+
 #### 开发的方式
 
 1. 从ecomfe里面fork对应的模块
@@ -76,18 +122,18 @@ edp import -h
 
 #### edp-bcs
 
-* `+` edp-bcs/cli/default.md
-* `+` edp-bcs/cli/default.js
+* `+` edp-bcs/cli/bcs.md
+* `+` edp-bcs/cli/bcs.js
 
 #### edp-config
 
-* `+` edp-config/cli/default.md
-* `+` edp-config/cli/default.js
+* `+` edp-config/cli/config.md
+* `+` edp-config/cli/config.js
 
 #### edp-build
 
-* `+` edp-build/cli/default.md
-* `+` edp-build/cli/default.js
+* `+` edp-build/cli/build.md
+* `+` edp-build/cli/build.js
 
 #### edp-lint
 
