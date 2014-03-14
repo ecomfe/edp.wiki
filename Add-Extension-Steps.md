@@ -73,7 +73,7 @@ function CommandExecution( pkg, args, opts ) {
   "edp-build": [ "build" ],
   "edp-config": [ "config" ],
   "edp-package": [ "import", "search", "update" ],
-  "edp-project": [ ]
+  "edp-project": [ "init" ]
   "edp-test": [ "test" ],
   "edp-webserver": [ "webserver" ]
 }
