@@ -69,13 +69,16 @@ function CommandExecution( pkg, args, opts ) {
 
 ```javascript
 {
-  "edp-add": [ "add", "addhtml", "addjs" ],
-  "edp-build": [ "build" ],
+  "edp-core": [ "install" ],
   "edp-config": [ "config" ],
+  "edp-build": [ "build" ],
   "edp-package": [ "import", "search", "update" ],
-  "edp-project": [ "init" ]
-  "edp-test": [ "test" ],
-  "edp-webserver": [ "webserver" ]
+  "edp-project": [ ],
+  "edp-lint": [ "htmlhint", "csslint", "jshint" ],
+  "edp-beautify": [ "beautify" ],
+  "edp-doctor": [ "doctor" ],
+  "edp-minify": [ "minify" ],
+  "edp-test": [ "test" ]
 }
 ```
 
