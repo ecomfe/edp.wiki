@@ -93,9 +93,7 @@ StylusCompiler的功能跟LessCompiler类似，主要是处理`styl`后缀的文
     pathname: 'stylus file's fullpath',
     use: this.compileOptions
 }
-
 ```
-
 如果想了解`stylus`还支持哪些参数，可以查看`stylus`相关的代码。不过比较常用的一个参数是`compress`，如果设置为`true`，那么编译出来的是css是压缩的，用来部分代替CssCompressor的功能。
 
 **stylus**的类型是自定义的`stylus`模块，因为`edp-build`有自己依赖的`stylus`版本，如果你的项目不想使用那个版本的话，那么可以自己提供一个`stylus`模块，使用方式参考LessCompiler。
@@ -109,7 +107,36 @@ StylusCompiler的功能跟LessCompiler类似，主要是处理`styl`后缀的文
 
 #### CssCompressor
 
+默认只处理*.css类型的文件，支持额外的参数：
+
+1. `compressOptions`
+
+**compressOptions**的类型是`Object`，是用来传递给`clean-css`的传递编译参数的。默认的参数值如下：
+
+```
+{
+    "noAdvanced": true,  // clean-css的优化模式某些情况下存在问题，默认禁用
+    "keepBreaks": true,  // 不压缩成一行
+    "relativeTo": css file's directory
+}
+```
+如果想了解`clean-css`还支持哪些参数，可以查看`clean-css`相关的代码。
+
+
 #### JsCompressor
+
+默认只处理*.js类型的文件，支持额外的参数：
+
+1. `compressOptions`
+2. `mangleOptions`
+3. `sourceMapOptions`
+
+**compressOptions**的类型是`Object`，如果不设置的话，默认值是：`{ "warnings": false }`。
+
+**mangleOptions**的类型是`Object`，如果不设置的话，默认值是：`{ "except": [ 'require', 'exports', 'module' ] }`，也就是给变量重命名的时候，忽略这三个变量名。
+
+**sourceMapOptions**的类型是`Object`，<del>现在不建议使用，功能支持的不完善</del>。
+
 
 #### ModuleCompiler
 
