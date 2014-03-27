@@ -1,5 +1,19 @@
 edp很重要的一个功能就是通过`edp build -f`命令来发布项目，这个功能主要是由内置模块edp-build中的一些内置的Processor相互协作来完成的，本文主要介绍这些内置Processor的一些用法，以及如果想添加自己的Processor应该如何去做。
 
+### 目录
+
+* [Builtin Processor](#builtin-processor)
+	* [文件选择](#%E6%96%87%E4%BB%B6%E9%80%89%E6%8B%A9)
+	* [LessCompiler](#lesscompiler)
+	* [StylusCompiler](#styluscompiler)
+	* [CssCompressor](#csscompressor)
+	* [JsCompressor](#jscompressor)
+	* [ModuleCompiler](#modulecompiler)
+	* [PathMapper](#pathmapper)
+	* [TplMerge](#tplmerge)
+	* [AddCopyright](#addcopyright)
+* [Custom Processor](#custom-processor)
+
 ### Builtin Processor
 
 所有的内置模块可以从[这里](https://github.com/ecomfe/edp-build/tree/master/lib/processor)找到，任何一个Processor在使用之前都需要创建它的实例，然后再调用`process`方法处理文件。创建实例的时候不同的Processor可能需要传递不同的参数，后续会介绍各个Processor所需要的参数。
@@ -92,5 +106,41 @@ StylusCompiler的功能跟LessCompiler类似，主要是处理`styl`后缀的文
 1. \*.styl编译为\*.css
 2. entryExtnames指定的那些文件，把`<link href="*.styl">`替换为`<link href="*.css">`
 3. \*.js中通过插件引用\*.styl的地方修改为\*.css
+
+#### CssCompressor
+
+#### JsCompressor
+
+#### ModuleCompiler
+
+#### PathMapper
+
+#### TplMerge
+
+#### AddCopyright
+
+#### VariableSubstitution
+
+> TODO
+
+#### StringReplaceProcessor
+
+> TODO
+
+#### ManifestCompiler
+
+> TODO
+
+#### Html2JsCompiler
+
+> TODO
+
+#### MD5Renamer
+
+> TODO
+
+#### ReplaceDebug
+
+> TODO
 
 ### Custom Processor
