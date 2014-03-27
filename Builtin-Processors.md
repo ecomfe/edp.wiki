@@ -54,7 +54,7 @@ new LessCompiler({
 })
 ```
 
-最后总结一下Lesscompiler所做的事情是：
+最后总结一下LessCompiler所做的事情是：
 
 1. \*.less编译为\*.css
 2. entryExtnames指定的那些文件，把`<link href="*.less">`替换为`<link href="*.css">`
