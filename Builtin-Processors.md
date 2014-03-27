@@ -269,8 +269,19 @@ TplMerge支持的额外参数是：
 注意：如果需要输出为AMD的模块，那么主要的工作是由`html2js`这个npm package来完成的，因此TplMerge在一定程度上完成了Html2JsCompiler的工作。
 
 
-
 #### AddCopyright
+
+这个Processor就是给最终输出的文件头部添加一个版权声明，它支持的额外参数是：
+
+1. `extnames`
+
+**extnames**的类型是`Array.<string>`，默认值是`[ 'css', 'less', 'js' ]`
+
+如果在项目的根目录，也就是`module.conf`文件所在的目录下面存在`copyright.txt`，那么会把这个文件的内容放到最终输出的文件头部；如果没有这个文件的话，那么会用默认的版权声明信息：
+
+```
+'/*! ' + new Date().getFullYear() + ' Baidu Inc. All Rights Reserved */\n'
+```
 
 #### VariableSubstitution
 
