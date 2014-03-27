@@ -12,6 +12,7 @@ edp很重要的一个功能就是通过`edp build -f`命令来发布项目，这
 	* [PathMapper](#pathmapper)
 	* [TplMerge](#tplmerge)
 	* [AddCopyright](#addcopyright)
+	* [不常用的Processor](#%E4%B8%8D%E5%B8%B8%E7%94%A8%E7%9A%84processor)
 * [Custom Processor](#custom-processor)
 
 ### Builtin Processor
