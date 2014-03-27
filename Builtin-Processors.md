@@ -283,28 +283,10 @@ TplMerge支持的额外参数是：
 '/*! ' + new Date().getFullYear() + ' Baidu Inc. All Rights Reserved */\n'
 ```
 
-#### VariableSubstitution
+#### 不常用的Processor
 
-> TODO
+下面的几个Processor从实际的项目中来看，都不太常用，因此这里不详细介绍它们的用法了。
 
-#### StringReplaceProcessor
-
-> TODO
-
-#### ManifestCompiler
-
-> TODO
-
-#### Html2JsCompiler
-
-> TODO
-
-#### MD5Renamer
-
-> TODO
-
-#### ReplaceDebug
-
-> TODO
+VariableSubstitution，StringReplaceProcessor，ManifestCompiler，Html2JsCompiler，MD5Renamer，ReplaceDebug
 
 ### Custom Processor
