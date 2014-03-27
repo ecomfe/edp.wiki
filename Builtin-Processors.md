@@ -140,6 +140,77 @@ StylusCompiler的功能跟LessCompiler类似，主要是处理`styl`后缀的文
 
 #### ModuleCompiler
 
+默认只处理*.js类型的文件，主要的工作是将匿名模块改成有名模块，另外，按照配置信息对代码进行一些合并的工作。
+
+注意：如果最终发布的代码不需要对代码进行合并，那么就没有必要把匿名模块改成有名模块，因此也就没必要使用这个Processor。
+
+这个Processor支持额外的参数：
+
+1. `configFile`
+2. `getCombineConfig`
+
+**configFile**的类型是`string`，用来给出`module.conf`的文件名称，因此一般来说都是配置成：`{ "configFile": "module.conf" }`
+
+**getCombineConfig**的类型是`function(Object|null):Object`，也就是接收一个`Object`或者`null`类型的参数，返回值是`Object`类型，ModuleCompiler在读取**合并模块配置项**的时候，主要参考两个地方：
+
+1. `module.conf`文件中的`combine`字段
+2. `getCombineConfig`函数的返回值
+
+当我们发现配置了`getCombineConfig`之后，就会调用这个函数，传递的参数是`module.conf`中`combine`字段的值。
+
+---
+
+当我们想要合并一些文件的时候，是以Module Id的维度来声明的。例如，当我们想要合并`src/common/main.js`中的代码，那么可以简单的在`module.conf`中配置：
+
+```
+{
+    "combine": {
+        "common/main": true
+    }
+}
+```
+合并的过程是递归处理的，也就是先找到`common/main`的一级依赖，把这些依赖的代码合并进来，然后再找二级依赖，三级依赖等等，最终把`common/main`所有的依赖都合并进来。
+
+```
+....
+....
+
+define( "common/main", function( require ) {
+    ...
+    ...
+})
+```
+
+---
+
+当我们在合并的过程中想要排除一些模块的时候，可以使用`exclude`或者`files`，例如：
+
+```
+{
+    "combine": {
+        "common/main": {
+            "files": [ "!er/**" ]
+        }
+    }
+}
+```
+也就是虽然`common/main`最终可能依赖了`er`的代码，但是不要合并进来，而是需要的时候再去按需加载。
+
+---
+
+当我们在合并的过程中想要显式的加入一些模块的时候，可以使用`include`或者`files`，例如：
+
+```
+{
+    "combine": {
+        "common/main": {
+            "files": [ "esui/**" ]
+        }
+    }
+}
+```
+也就是虽然`common/main`没有直接依赖`esui`的代码，但是在将来的某个时刻可能会用到，那么就先合并进来，这样子后续使用的时候就不需要重新去加载了。
+
 #### PathMapper
 
 #### TplMerge
