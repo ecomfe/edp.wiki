@@ -17,27 +17,49 @@ processor.process( file, context, finish );
 Processor在执行之前，首先需要从`PROJECT_FILESET`选出它需要处理的文件，选择的方式有两种：
 
 1. `exclude` + `include`的方式
-2. `files`的方式（_1.0.0版本引入_）
+2. `files`的方式（**1.0.0版本引入**）
 
 对于第一种方式，首先按照`exclude`的定义从`PROJECT_FILESET`过滤掉不需要处理的文件，然后追加`include`里面定义的内容，然后交给Processor去处理。
 
 对于第二种方式，依次检查`files`里面定义的pattern，如果是`include`类型的pattern，那么把`PROJECT_FILESET`符合该pattern的内容都放到`RESULT_FILESET`集合中去；如果是`exclude`类型的pattern（以!开头），那么从`RESULT_FILESET`中删除符合该pattern的内容，最后把`RESULT_FILESET`交给Processor去处理。
 
-如果你很明确的知道自己应该处理哪些文件，其实用`files`是一个不错的方式，写起来会简单很多，例如：
-
-```
-{
-    files: [ "src/common/css/main.less" ]
-}
-
-// vs
-
-{
-    exclude: [ "*.less" ],
-    include: [ "src/common/css/main.less" ]
-}
-```
+如果你很明确的知道自己应该处理哪些文件，其实用`files`是一个不错的方式，写起来会简单一些。
 
 #### LessCompiler
+
+顾名思义，是用来处理`less`文件的，但是又不仅仅是用来处理`less`文件的，除了上面提到的文件选择参数`exclude`, `include`, `files`之外，还支持如下两个参数：
+
+1. `entryExtnames`
+2. `compileOptions`
+3. `less`
+
+**entryExtnames**的类型是`string`或者`Array.<string>`。如果是`string`的话，应该是以逗号分割的扩展名，例如：`html,htm,phtml,tpl,vm`；如果是`Array.<string>`的话，数组中的每一项应该是一个扩展名，例如：`[ 'html', 'htm', ... ]`
+
+**compileOptions**的类型是`Object`，用来给`less`编译的时候传递编译参数，默认会传递如下两个参数：
+
+```
+{
+    paths: [ path.dirname( lessFullPath ) ],
+    relativeUrls: true
+}
+```
+如果想了解`less`还支持哪些参数，可以查看`less`相关的代码。
+
+**less**的类型是自定义的`less`模块，因为`edp-build`有自己依赖的`less`版本，如果你的项目不想使用那个版本的话，那么可以自己提供一个`less`模块：
+
+```
+// edp-build-config.js
+new LessCompiler({
+  less: require( "./tools/less" )
+})
+```
+
+最后总结一下Lesscompiler所做的事情是：
+
+1. \*.less编译为\*.css
+2. entryExtnames指定的那些文件，把`<link href="*.less">`替换为`<link href="*.css">`
+3. \*.js中通过插件引用\*.less的地方修改为\*.css
+
+
 
 ### Custom Processor
