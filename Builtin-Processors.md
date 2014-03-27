@@ -27,23 +27,24 @@ Processor在执行之前，首先需要从`PROJECT_FILESET`选出它需要处理
 
 #### LessCompiler
 
-顾名思义，是用来处理`less`文件的，但是又不仅仅是用来处理`less`文件的，除了上面提到的文件选择参数`exclude`, `include`, `files`之外，还支持如下两个参数：
+顾名思义，是用来处理`less`文件的，但是又不仅仅是用来处理`less`文件的，除了上面提到的文件选择参数`exclude`, `include`, `files`之外，还支持如下三个参数：
 
 1. `entryExtnames`
 2. `compileOptions`
 3. `less`
 
-**entryExtnames**的类型是`string`或者`Array.<string>`。如果是`string`的话，应该是以逗号分割的扩展名，例如：`html,htm,phtml,tpl,vm`；如果是`Array.<string>`的话，数组中的每一项应该是一个扩展名，例如：`[ 'html', 'htm', ... ]`
+**entryExtnames**的类型是`string`或者`Array.<string>`。如果是`string`的话，应该是以逗号分割的扩展名，例如：`html,htm,phtml,tpl,vm`；如果是`Array.<string>`的话，数组中的每一项应该是一个扩展名，例如：`[ 'html', 'htm', ... ]`。
 
 **compileOptions**的类型是`Object`，用来给`less`编译的时候传递编译参数，默认会传递如下两个参数：
 
 ```
 {
-    paths: [ path.dirname( lessFullPath ) ],
+    paths: [ less file's directory ],
     relativeUrls: true
 }
 ```
-如果想了解`less`还支持哪些参数，可以查看`less`相关的代码。
+
+如果想了解`less`还支持哪些参数，可以查看`less`相关的代码。不过比较常用的一个参数是`compress`，如果设置为`true`，那么编译出来的是css是压缩的，用来部分代替CssCompressor的功能。
 
 **less**的类型是自定义的`less`模块，因为`edp-build`有自己依赖的`less`版本，如果你的项目不想使用那个版本的话，那么可以自己提供一个`less`模块：
 
@@ -60,6 +61,36 @@ new LessCompiler({
 2. entryExtnames指定的那些文件，把`<link href="*.less">`替换为`<link href="*.css">`
 3. \*.js中通过插件引用\*.less的地方修改为\*.css
 
+#### StylusCompiler
 
+StylusCompiler的功能跟LessCompiler类似，主要是处理`styl`后缀的文件。除了默认的参数之外，还支持如下的参数：
+
+1. `entryExtnames`
+2. `compileOptions`
+3. `stylus`
+
+**entryExtnames**请参考LessCompiler。
+
+**compileOptions**的类型是`Object`，用来给`stylus`编译的时候传递编译参数，默认传递如下三个参数：
+
+```
+{
+	paths: [ stylus file's directory ],
+    pathname: 'stylus file's fullpath',
+    use: this.compileOptions
+}
+
+```
+
+如果想了解`stylus`还支持哪些参数，可以查看`stylus`相关的代码。不过比较常用的一个参数是`compress`，如果设置为`true`，那么编译出来的是css是压缩的，用来部分代替CssCompressor的功能。
+
+**stylus**的类型是自定义的`stylus`模块，因为`edp-build`有自己依赖的`stylus`版本，如果你的项目不想使用那个版本的话，那么可以自己提供一个`stylus`模块，使用方式参考LessCompiler。
+
+最后总结一下StylusCompiler所做的事情是（其实跟LessCompiler很像）：
+
+
+1. \*.styl编译为\*.css
+2. entryExtnames指定的那些文件，把`<link href="*.styl">`替换为`<link href="*.css">`
+3. \*.js中通过插件引用\*.styl的地方修改为\*.css
 
 ### Custom Processor
