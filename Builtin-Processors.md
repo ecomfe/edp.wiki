@@ -213,7 +213,62 @@ define( "common/main", function( require ) {
 
 #### PathMapper
 
+PathMapper一般来说是最后一个Processor，主要是对最终输出的文件路径进行一些改动，主要是基于如下两个方面的考虑：
+
+1. 项目中源码主要放在`src`目录，如果我们最终输出的代码里面还是保留`src`目录，就看起来很不正式
+2. 对最终输出的路径进行一些改动，可以一定程度上降低因为浏览器或者CDN缓存导致没有获取最新资源的问题
+
+这个Processor支持额外的参数：
+
+1. `from`
+2. `to`
+3. `mapper`
+4. `replacements`
+
+**from**的类型是`string`，用来设置应该替换哪个路径，一般都是配置成：`{ "from": "src" }`。
+
+**to**的类型是`string`，用来设置应该替换为什么路径，一般都是配置成：`{ "to": "asset" }`，当然如果需要的话，也可以配置成：`{ "to": "asset-" + SvnRevision() }`。
+
+**mapper**的类型是`function(string):string`，可以理解为是加强版的from和to，如果单纯的配置from和to无法满足需求的话，可以配置这个参数：`function( value ){ return value.replace( from, to ) }`。
+
+**replacements**的类型是`Array.<Object>`，这个参数一般不太可能自定义配置，就按照下面的方式来写就可以了：
+
+```
+replacements: [
+    { type: 'html', tag: 'link', attribute: 'href', extnames: pageEntries },
+    { type: 'html', tag: 'img', attribute: 'src', extnames: pageEntries },
+    { type: 'html', tag: 'script', attribute: 'src', extnames: pageEntries },
+    { extnames: moduleEntries, replacer: 'module-config' },
+    { extnames: 'less,css', replacer: 'css' }
+]
+```
+前面三条规则应该可以猜出是什么意思，这里就不解释了；第四条规则指的是替换*.html中`require.config`的配置，比如把：`{ "baseUrl": "src" }`替换为`{ "baseUrl": "asset" }`；第五条规则是替换所有css文件中引用图片的路径。
+
+替换的时候只是替换本地文件的路径，如果路径是远程的资源，比如`http://`, `https://`, `//`就不会，也不应该处理。
+
 #### TplMerge
+
+这个Processor的作用是合并项目中出现过的模板资源，这样子在发布状态下就会尽可能的减少模板的请求。
+
+TplMerge支持的额外参数是：
+
+1. `pluginIds`
+2. `outputPluginId`
+3. `outputType`
+
+**pluginIds**的类型是`Array.<string>`，默认值是`[ 'tpl', 'er/tpl' ]`，数组中的每一项都是一个模板插件的Id，如果你的项目中模板插件的Id没有被包含在里面，那么就需要配置这个参数。
+
+**outputType**的类型是`string`，如果想要把合并之后的模板输出为一个AMD的模块，那么请把这个参数的值设置为`js`，设置其它的值是不接受的。
+
+**outputPluginId**的类型是`string`，如果合并之后，如果想要把合并之后的模板输出为一个AMD的模块，那么请把这个参数值设置为一个模板插件的Id，例如`jstpl`。因为使用`xhr`的方式加载模板的插件跟使用`require`的方式来加载模板的插件应该是不一样的，所以需要单独设置一下这个参数的值。
+
+注意：`outputType`和`outputPluginId`必须同时设置才会有效，否则就当没有设置过。
+
+如果我们把最终合并的模板输出为一个AMD的模块，那么就可以把模板也部署到Cookieless Domain下面了，不再受限于xhr的跨域问题的限制。
+
+注意：如果需要输出为AMD的模块，那么主要的工作是由`html2js`这个npm package来完成的，因此TplMerge在一定程度上完成了Html2JsCompiler的工作。
+
+
 
 #### AddCopyright
 
