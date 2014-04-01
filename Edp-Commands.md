@@ -7,7 +7,7 @@ edp提供的命令分为Builtin Commands和User Commands，各个命令的实现
 * [Command Resolve](#command-resolve)
 	* [Default Command](#default-command)
 	* [Sub Command](#sub-command)
-	* [Arguments and Options](arguments-and-options)
+	* [Arguments and Options](#arguments-and-options)
 * [User Commands](#user-commands)
 * [Command Help](#command-help)
 
