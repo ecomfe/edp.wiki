@@ -1,15 +1,57 @@
+
+### 安装EDP
+
 EDP通过npm发布到npmjs.org上的。通过`npm install`命令可以进行安装。`-g`是安装的必须选项。在Linux/Mac平台下，全局安装可能需要`sudo`。
 
 ```
 $ [sudo] npm install -g edp
 ```
 
-安装完成后，可以通过下面的命令，检测当前edp的版本号。
+安装成功后，可以通过下面的命令，检测当前edp的版本号。
 
 ```
 $ edp -v
 edp version 1.0.3
 ```
+
+### 查看EDP当前支持的命令列表
+
+直接运行`edp`将得到当前支持的命令列表。初始化安装只会安装很少量最基础的命令，以节省安装的下载时间成本。其他命令（比如查询现有package的search命令）将在运行时自动安装。
+
+```
+$ edp
+Builtin Commands:
+  config               读取和设置edp用户配置
+  install              安装edp的扩展包
+  link                 Create symlink and debug edp user command
+  unlink               Delete the edp user command symlink
+```
+
+### 查看命令帮助
+
+在运行命令时加入`--help`可以查看命令的帮助信息。当你不确定一个命令的参数或用法时，请通过此方法查看。
+
+```
+$ edp config --help
+
+## config
+
+### Usage
+
+    edp config <name> [value]
+    edp config --list
+    edp config
+
+### Options
+
+  * --list - 列出所有用户配置。
+
+### Description
+
+读取和设置edp用户配置。当value未指定时，显示name配置的值；否则设置name配置的值。指定--list参数将列出所有用户配置。
+```
+
+### 升级EDP
 
 如果想要升级当前edp的版本，请运行如下命令。在Linux/Mac平台下，升级可能需要`sudo`。
 
