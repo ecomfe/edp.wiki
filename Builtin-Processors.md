@@ -17,7 +17,7 @@ edp很重要的一个功能就是通过`edp build -f`命令来发布项目，这
 
 ### Builtin Processor
 
-所有的内置模块可以从[这里](https://github.com/ecomfe/edp-build/tree/master/lib/processor)找到，任何一个Processor在使用之前都需要创建它的实例，然后再调用`process`方法处理文件。创建实例的时候不同的Processor可能需要传递不同的参数，后续会介绍各个Processor所需要的参数。
+所有的内置模块可以从[这里](https://github.com/ecomfe/edp-build/tree/master/lib/processor)找到，任何一个Processor在使用之前都需要创建它的实例，然后再调用`process`方法处理文件。一些常用的Processor有自己的默认参数，因此大部分情况下创建实例的时候不需要传递任何参数，不过后续我们还是会介绍一下它的默认参数和可选参数。
 
 ```
 var options = { ... };
@@ -34,7 +34,7 @@ Processor在执行之前，首先需要从`PROJECT_FILESET`选出它需要处理
 1. `exclude` + `include`的方式
 2. `files`的方式（**1.0.0版本引入**）
 
-对于第一种方式，首先按照`exclude`的定义从`PROJECT_FILESET`过滤掉不需要处理的文件，然后追加`include`里面定义的内容，然后交给Processor去处理。
+对于第一种方式，主要是按照`exclude`的定义从`PROJECT_FILESET`过滤掉不需要处理的文件，不过前提是`include`的定义不包含那些需要过滤的文件，然后交给Processor去处理。例如：如果我写了`exclude: [ 'a.js' ]`，同时也写了`include: [ 'a.js' ]`，那么因为`include`里面有`a.js`的定义，所以`a.js`最后会被保留下来，不会被过滤掉。
 
 对于第二种方式，依次检查`files`里面定义的pattern，如果是`include`类型的pattern，那么把`PROJECT_FILESET`符合该pattern的内容都放到`RESULT_FILESET`集合中去；如果是`exclude`类型的pattern（以!开头），那么从`RESULT_FILESET`中删除符合该pattern的内容，最后把`RESULT_FILESET`交给Processor去处理。
 
@@ -48,7 +48,8 @@ Processor在执行之前，首先需要从`PROJECT_FILESET`选出它需要处理
 2. `compileOptions`
 3. `less`
 
-**entryExtnames**的类型是`string`或者`Array.<string>`。如果是`string`的话，应该是以逗号分割的扩展名，例如：`html,htm,phtml,tpl,vm`；如果是`Array.<string>`的话，数组中的每一项应该是一个扩展名，例如：`[ 'html', 'htm', ... ]`。
+**entryExtnames**的类型是`string`或者`Array.<string>`，**默认值**是：`html,htm,phtml,tpl,vm`。  
+如果类型是`string`的话，应该是以逗号分割的扩展名，例如：`html,htm,phtml,tpl,vm`；如果类型是`Array.<string>`的话，数组中的每一项应该是一个扩展名，例如：`[ 'html', 'htm', ... ]`。
 
 **compileOptions**的类型是`Object`，用来给`less`编译的时候传递编译参数，默认会传递如下两个参数：
 
@@ -110,7 +111,10 @@ StylusCompiler的功能跟LessCompiler类似，主要是处理`styl`后缀的文
 
 默认只处理*.css类型的文件，支持额外的参数：
 
+0. `files`
 1. `compressOptions`
+
+**files**的类型是`Array.<string>`，**默认值**是`[ '*.css' ]`。
 
 **compressOptions**的类型是`Object`，是用来传递给`clean-css`的传递编译参数的。默认的参数值如下：
 
@@ -128,9 +132,12 @@ StylusCompiler的功能跟LessCompiler类似，主要是处理`styl`后缀的文
 
 默认只处理*.js类型的文件，支持额外的参数：
 
+0. `files`
 1. `compressOptions`
 2. `mangleOptions`
 3. `sourceMapOptions`
+
+**files**的类型是`Array.<string>`，**默认值**是`[ '*.js' ]`。
 
 **compressOptions**的类型是`Object`，如果不设置的话，默认值是：`{ "warnings": false }`。
 
@@ -150,7 +157,7 @@ StylusCompiler的功能跟LessCompiler类似，主要是处理`styl`后缀的文
 1. `configFile`
 2. `getCombineConfig`
 
-**configFile**的类型是`string`，用来给出`module.conf`的文件名称，因此一般来说都是配置成：`{ "configFile": "module.conf" }`
+**configFile**的类型是`string`，**默认值**是`module.conf`。
 
 **getCombineConfig**的类型是`function(Object|null):Object`，也就是接收一个`Object`或者`null`类型的参数，返回值是`Object`类型，ModuleCompiler在读取**合并模块配置项**的时候，主要参考两个地方：
 
@@ -226,13 +233,13 @@ PathMapper一般来说是最后一个Processor，主要是对最终输出的文�
 3. `mapper`
 4. `replacements`
 
-**from**的类型是`string`，用来设置应该替换哪个路径，一般都是配置成：`{ "from": "src" }`。
+**from**的类型是`string`，**默认值**是`src`。它用来设置应该替换哪个路径，一般都是配置成：`{ "from": "src" }`。
 
-**to**的类型是`string`，用来设置应该替换为什么路径，一般都是配置成：`{ "to": "asset" }`，当然如果需要的话，也可以配置成：`{ "to": "asset-" + SvnRevision() }`。
+**to**的类型是`string`，**默认值**是`asset`。它用来设置应该替换为什么路径，一般都是配置成：`{ "to": "asset" }`，当然如果需要的话，也可以配置成：`{ "to": "asset-" + SvnRevision() }`。
 
 **mapper**的类型是`function(string):string`，可以理解为是加强版的from和to，如果单纯的配置from和to无法满足需求的话，可以配置这个参数：`function( value ){ return value.replace( from, to ) }`。
 
-**replacements**的类型是`Array.<Object>`，这个参数一般不太可能自定义配置，就按照下面的方式来写就可以了：
+**replacements**的类型是`Array.<Object>`，这个参数的**默认值**如下：
 
 ```
 replacements: [
@@ -254,16 +261,19 @@ replacements: [
 TplMerge支持的额外参数是：
 
 1. `pluginIds`
+2. `configFile`
 2. `outputPluginId`
 3. `outputType`
 
-**pluginIds**的类型是`Array.<string>`，默认值是`[ 'tpl', 'er/tpl' ]`，数组中的每一项都是一个模板插件的Id，如果你的项目中模板插件的Id没有被包含在里面，那么就需要配置这个参数。
+**pluginIds**的类型是`Array.<string>`，**默认值**是`[ 'tpl', 'er/tpl' ]`，数组中的每一项都是一个模板插件的Id，如果你的项目中模板插件的Id没有被包含在里面，那么就需要配置这个参数。
+
+**configFile**的类型是`string`，**默认值**是`module.conf`。
 
 **outputType**的类型是`string`，如果想要把合并之后的模板输出为一个AMD的模块，那么请把这个参数的值设置为`js`，设置其它的值是不接受的。
 
 **outputPluginId**的类型是`string`，如果合并之后，如果想要把合并之后的模板输出为一个AMD的模块，那么请把这个参数值设置为一个模板插件的Id，例如`jstpl`。因为使用`xhr`的方式加载模板的插件跟使用`require`的方式来加载模板的插件应该是不一样的，所以需要单独设置一下这个参数的值。
 
-注意：`outputType`和`outputPluginId`必须同时设置才会有效，否则就当没有设置过。
+注意：`outputType`和`outputPluginId`必须同时设置才会有效，否则没有效果。
 
 如果我们把最终合并的模板输出为一个AMD的模块，那么就可以把模板也部署到Cookieless Domain下面了，不再受限于xhr的跨域问题的限制。
 
@@ -274,9 +284,9 @@ TplMerge支持的额外参数是：
 
 这个Processor就是给最终输出的文件头部添加一个版权声明，它支持的额外参数是：
 
-1. `extnames`
+1. `files`
 
-**extnames**的类型是`Array.<string>`，默认值是`[ 'css', 'less', 'js' ]`
+**files**的类型是`Array.<string>`，**默认值**是`[ '*.css', '*.less', '*.js' ]`
 
 如果在项目的根目录，也就是`module.conf`文件所在的目录下面存在`copyright.txt`，那么会把这个文件的内容放到最终输出的文件头部；如果没有这个文件的话，那么会用默认的版权声明信息：
 
