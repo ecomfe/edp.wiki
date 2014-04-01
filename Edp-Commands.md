@@ -1,5 +1,17 @@
 edp提供的命令分为Builtin Commands和User Commands，各个命令的实现分别由不同的npm package来完成。
 
+
+### 目录
+
+* [Builtin Commands](#builtin-commands)
+* [Command Resolve](#command-resolve)
+	* [Default Command](#default-command)
+	* [Sub Command](#sub-command)
+	* [Arguments and Options](arguments-and-options)
+* [User Commands](#user-commands)
+* [Command Help](#command-help)
+
+
 ### Builtin Commands
 
 根据package.json里面的配置，我们可以了解到到edp提供的Builtin Commands和npm package的对应关系如下：
