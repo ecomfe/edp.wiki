@@ -33,9 +33,14 @@ underscore.string     firede     2.3.1      2013-06-20 05:17
 
 ### 导入并使用包
 
-在开发自己的项目时，如果想使用一些package，可以通过edp的`import`命令：`edp import <package>`，进行导入。
+在开发自己的`项目`时，如果想使用一些package，可以通过edp的`import`命令：`edp import <package>`，进行导入。导入包时，其依赖包也会被一并导入。
 
-导入的包将存放在项目的`dep`目录下，`dep/packages.manifest`文件存放的是已导入包列表。`dep`和`dep/packages.manifest`不建议手工修改，避免未来升级时可能会造成已修改部分忽略。下面的资料是[我们认为合理的前端项目的目录组织方式](https://github.com/ecomfe/spec/blob/master/directory.md)。
+导入的包将存放在`项目`的`dep`目录下，`dep/packages.manifest`文件存放的是已导入包列表。`dep`和`dep/packages.manifest`不建议手工修改，避免未来升级时可能会造成已修改部分忽略。下面的资料是[我们认为合理的前端项目的目录组织方式](https://github.com/ecomfe/spec/blob/master/directory.md)。
+
+如果通过edp提供的[项目管理功能](Project-Manage)来管理`项目`，可以在项目目录下的任何一个子目录中运行`edp import`。否则，请在`项目根目录`下运行`edp import`。
+
+通过edp提供的[项目管理功能](Project-Manage)来管理`项目`，导入包时将自动更新`html`文件中的加载器配置`require.config({...})`中的`packages`项。否则，在导入包后需要手工更新自己项目中的加载器配置。
+
 
 #### 导入包的最新版
 
@@ -77,9 +82,56 @@ $ ls dep/etpl
 
 ### 升级已导入的包
 
+通过edp的`update`命令：`edp update [package]`，可以对使用`import`命令导入过的包进行升级。
 
+#### 升级指定包
 
+如果当前使用的包不是最新版，想升级到最新版，可以使用`edp update package`。
 
+升级后，旧版本的包将被删除。为了防止对用户对第三方包手工修改的删除，升级过程将进行用户确认。但我们依然要强调：`dep`和`dep/packages.manifest`不建议手工修改。
 
+```
+$ edp update etpl
 
+info trying registry request attempt 1 at 18:55:53
+http GET http://registry.edp.baidu.com/etpl
+http 304 http://registry.edp.baidu.com/etpl
+etpl - current version: 2.0.8, will update to version: 2.1.0
+Continue update? [Y/n]y
+info trying registry request attempt 1 at 18:56:06
+http GET http://registry.edp.baidu.com/etpl
+http 304 http://registry.edp.baidu.com/etpl
+info trying registry request attempt 1 at 18:56:06
+http GET http://registry.edp.baidu.com/etpl/2.1.0
+http 304 http://registry.edp.baidu.com/etpl/2.1.0
 
+$ ls dep/etpl
+
+2.1.0
+```
+
+#### 升级所有包
+
+不指定`package`，使用`edp update`可以根据已导入包的依赖信息，升级所有导入的包。
+
+如果当前开发的`项目`是一个包，升级过程将使用`package.json`中声明的依赖信息。
+
+如果通过edp提供的[项目管理功能](Project-Manage)来管理`项目`，已导入包的依赖信息保存在`.edpproj/metadata`文件中。
+
+```
+$ edp update
+
+info trying registry request attempt 1 at 19:15:30
+http GET http://registry.edp.baidu.com/er
+http 304 http://registry.edp.baidu.com/er
+er - Current dependence `er` does not exist, will update to version: 3.1.0-alpha.8
+Continue update? [Y/n]y
+......
+esui - Current dependence `esui` does not exist, will update to version: 3.1.0-alpha.8
+Continue update? [Y/n]y
+......
+
+$ ls dep
+
+er    esui    etpl    mini-event    moment    packages.manifest    underscore
+```
