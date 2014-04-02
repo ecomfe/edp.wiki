@@ -1,4 +1,3 @@
-
 ### 为什么要进行包管理
 
 通常我们在开发一个项目时，都会使用一些第三方开发的library，比如underscore、moment.js、hogan、er、echarts、esui、etpl等。而不同的library可能以不同的方式编写和提供，使用的方式也不同。
