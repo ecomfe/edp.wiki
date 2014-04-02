@@ -87,7 +87,7 @@ $ ls dep/etpl
 
 如果当前使用的包不是最新版，想升级到最新版，可以使用`edp update package`。
 
-升级后，旧版本的包将被删除。为了防止对用户对第三方包手工修改的删除，升级过程将进行用户确认。但我们依然要强调：`dep`和`dep/packages.manifest`不建议手工修改。
+为了防止对用户对第三方包手工修改的删除，升级过程将进行用户确认。但我们依然要强调：`dep`和`dep/packages.manifest`不建议手工修改。
 
 ```
 $ edp update etpl
