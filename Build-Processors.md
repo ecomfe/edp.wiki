@@ -1,9 +1,11 @@
-edp很重要的一个功能就是通过`edp build -f`命令来发布项目，这个功能主要是由内置模块edp-build中的一些内置的Processor相互协作来完成的，本文主要介绍这些内置Processor的一些用法，以及如果想添加自己的Processor应该如何去做。
+EDP很重要的一个功能就是通过`edp build`来构建项目。在[构建过程](Build#%E6%9E%84%E5%BB%BA%E8%BF%87%E7%A8%8B)中，`处理`阶段，对资源的处理主要由一个或多个Processors完成。Processor直接是链式的串行处理过程，每个Processor处理的是上一个Processor处理后的结果。
+
+本文主要介绍EDP内置的Processors的一些用法，以及如何自定义自己的Processor。
 
 ### 目录
 
+* [文件选择](#%E6%96%87%E4%BB%B6%E9%80%89%E6%8B%A9)
 * [Builtin Processor](#builtin-processor)
-	* [文件选择](#%E6%96%87%E4%BB%B6%E9%80%89%E6%8B%A9)
 	* [LessCompiler](#lesscompiler)
 	* [StylusCompiler](#styluscompiler)
 	* [CssCompressor](#csscompressor)
@@ -15,19 +17,33 @@ edp很重要的一个功能就是通过`edp build -f`命令来发布项目，这
 	* [不常用的Processor](#%E4%B8%8D%E5%B8%B8%E7%94%A8%E7%9A%84processor)
 * [Custom Processor](#custom-processor)
 
-### Builtin Processor
+### 文件选择
 
-所有的内置模块可以从[这里](https://github.com/ecomfe/edp-build/tree/master/lib/processor)找到，任何一个Processor在使用之前都需要创建它的实例，然后再调用`process`方法处理文件。一些常用的Processor有自己的默认参数，因此大部分情况下创建实例的时候不需要传递任何参数，不过后续我们还是会介绍一下它的默认参数和可选参数。
+构建的`输入`阶段，`edp builder`会扫描项目中的所有文件，然后根据`配置文件`中定义的`exports.exclude`过滤掉不需要的文件，剩下的文件集合我们称作`BUILD_FILES`。
 
+在`处理`阶段，每个`Processor`在执行之前，需要从`BUILD_FILES`中选出它需要处理的文件。完成文件选择后，`Processor`将对`PROCESS_FILES`中的每个文件进行处理。
+
+`Processor`的文件选择方法如下：
+
+#### files属性
+
+该属性从 **1.0.0版本** 开始引入。
+
+通过`Processor`的`files`属性可以为`Processor`选择需要处理的文件。`files`是一个`Array`，其中每一项是一个符合glob规则的`pattern string`。
+
+每个`Processor`在开始处理前，其要处理的文件是一个`空集`，我们称作`PROCESS_FILES`。通过`files`的每一项`pattern` **按顺序** 选择文件。
+
+- 如果`pattern`不以`!`开头，从`BUILD_FILES`中选出符合该`pattern`的文件放入`PROCESS_FILES`
+- 如果`pattern`以`!`开头，从`PROCESS_FILES`中将符合该`pattern`的文件排除
+
+```javascript
+new LessCompiler({
+    files: [
+        '*.less',
+        '!test/**/*.less'
+    ]
+})
 ```
-var options = { ... };
-var processor = new Processor( options );
-processor.process( file, context, finish );
-```
-
-#### 文件选择
-
-在执行`edp build -f`的时候，首先会扫描项目中的所有文件，然后按照`edp-build-config.js`中定义的`exports.exclude`过滤掉不需要的文件，剩下的文件集合我们称作`PROJECT_FILESET`。
 
 Processor在执行之前，首先需要从`PROJECT_FILESET`选出它需要处理的文件，选择的方式有两种：
 
@@ -38,7 +54,18 @@ Processor在执行之前，首先需要从`PROJECT_FILESET`选出它需要处理
 
 对于第二种方式，依次检查`files`里面定义的pattern，如果是`include`类型的pattern，那么把`PROJECT_FILESET`符合该pattern的内容都放到`RESULT_FILESET`集合中去；如果是`exclude`类型的pattern（以!开头），那么从`RESULT_FILESET`中删除符合该pattern的内容，最后把`RESULT_FILESET`交给Processor去处理。
 
-如果你很明确的知道自己应该处理哪些文件，其实用`files`是一个不错的方式，写起来会简单一些。
+
+### Builtin Processor
+
+所有的内置模块可以从[这里](https://github.com/ecomfe/edp-build/tree/master/lib/processor)找到，任何一个Processor在使用之前都需要创建它的实例，然后再调用`process`方法处理文件。一些常用的Processor有自己的默认参数，因此大部分情况下创建实例的时候不需要传递任何参数，不过后续我们还是会介绍一下它的默认参数和可选参数。
+
+```
+var options = { ... };
+var processor = new Processor( options );
+processor.process( file, context, finish );
+```
+
+
 
 #### LessCompiler
 
