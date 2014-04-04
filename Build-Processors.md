@@ -78,7 +78,7 @@ processor.process( file, context, finish );
 
 #### LessCompiler
 
-编译`less`文件，并对其他文件中`less`资源的引用替换成编译后的`css`。具体有：
+编译`less`文件，并对其他文件中`less`资源的引用替换成`css`。具体有：
 
 1. \*.less编译为\*.css
 2. entryExtnames指定的那些文件，把`<link href="*.less">`替换为`<link href="*.css">`
@@ -96,7 +96,7 @@ new LessCompiler({
 
 ##### compileOptions
 
-`Object`。lessc编译参数，默认值为
+`Object`。less编译参数，默认值为：
 
 ```
 {
@@ -111,18 +111,18 @@ new LessCompiler({
 
 如果类型是`string`的话，应该是以逗号分割的扩展名，例如：`html,htm,phtml,tpl,vm`；如果类型是`Array.<string>`的话，数组中的每一项应该是一个扩展名，例如：`[ 'html', 'htm', ... ]`。
 
-后缀名被匹配上的资源，将自动扫描里面对less资源引用的html link标签，将less资源替换成css。
+后缀名被匹配上的资源，将自动扫描里面对`less`资源的引用，替换成`css`。
 
 
 ##### compress
 
-`boolean`，如果设置为`true`，那么编译出来的是css是压缩的。不建议启用此项，建议通过`CssCompressor`统一对CSS资源进行压缩。
+`boolean`，如果设置为`true`，那么编译出来的是css是压缩的。
 
 ##### less
 
 `Object`，自定义的`less`模块。
 
-`edp-build`有自己依赖的`less`版本，如果你的项目不想使用那个版本的话，那么可以自己提供一个`less`模块：
+`edp-build`有自己依赖的`less`版本，如果不想使用该版本，可以自己提供一个`less`模块：
 
 ```
 new LessCompiler({
@@ -132,44 +132,66 @@ new LessCompiler({
 
 #### StylusCompiler
 
-StylusCompiler的功能跟LessCompiler类似，主要是处理`styl`后缀的文件。除了默认的参数之外，还支持如下的参数：
-
-1. `entryExtnames`
-2. `compileOptions`
-3. `stylus`
-
-**entryExtnames**请参考LessCompiler。
-
-**compileOptions**的类型是`Object`，用来给`stylus`编译的时候传递编译参数，默认传递如下三个参数：
-
-```
-{
-	paths: [ stylus file's directory ],
-    pathname: 'stylus file's fullpath',
-    use: this.compileOptions
-}
-```
-如果想了解`stylus`还支持哪些参数，可以查看`stylus`相关的代码。不过比较常用的一个参数是`compress`，如果设置为`true`，那么编译出来的是css是压缩的，用来部分代替CssCompressor的功能。
-
-**stylus**的类型是自定义的`stylus`模块，因为`edp-build`有自己依赖的`stylus`版本，如果你的项目不想使用那个版本的话，那么可以自己提供一个`stylus`模块，使用方式参考LessCompiler。
-
-最后总结一下StylusCompiler所做的事情是（其实跟LessCompiler很像）：
-
+StylusCompiler的功能跟LessCompiler类似。编译`styl`文件，并对其他文件中`styl`资源的引用替换成`css`。
 
 1. \*.styl编译为\*.css
 2. entryExtnames指定的那些文件，把`<link href="*.styl">`替换为`<link href="*.css">`
 3. \*.js中通过插件引用\*.styl的地方修改为\*.css
 
+
+```
+new StylusCompiler({
+    files: [ '*.styl' ],
+    entryExtnames: 'html,php,tpl'
+});
+```
+
+下面是`StylusCompiler`的参数说明：
+
+##### compileOptions
+
+`Object`，stylus编译参数，默认值为：
+
+```
+{
+    paths: [ stylus file's directory ],
+    pathname: 'stylus file's fullpath',
+    use: this.compileOptions
+}
+```
+
+##### entryExtnames
+
+请参考`LessCompiler`的`entryExtnames`参数说明。
+
+
+##### compress
+
+`boolean`，如果设置为`true`，那么编译出来的是css是压缩的。
+
+##### less
+
+`Object`，自定义的`stylus`模块。
+
+`edp-build`有自己依赖的`stylus`版本，如果不想使用该版本，可以自己提供一个`stylus`模块。使用方式参考LessCompiler。
+
+
+
 #### CssCompressor
 
-默认只处理*.css类型的文件，支持额外的参数：
+对`css`资源进行压缩。`edp-build`使用的css压缩工具是`clean-css`。
 
-0. `files`
-1. `compressOptions`
+```
+new CssCompressor({
+    files: [ '*.css', '*.less' ]
+});
+```
 
-**files**的类型是`Array.<string>`，**默认值**是`[ '*.css' ]`。
+下面是`CssCompressor`的参数说明：
 
-**compressOptions**的类型是`Object`，是用来传递给`clean-css`的传递编译参数的。默认的参数值如下：
+##### compressOptions
+
+`Object`，`clean-css`的压缩参数，默认值为：
 
 ```
 {
@@ -178,25 +200,34 @@ StylusCompiler的功能跟LessCompiler类似，主要是处理`styl`后缀的文
     "relativeTo": css file's directory
 }
 ```
-如果想了解`clean-css`还支持哪些参数，可以查看`clean-css`相关的代码。
+
+如果想了解`clean-css`还支持哪些参数，可以查看[clean-css的参数说明](https://github.com/GoalSmashers/clean-css#how-to-use-clean-css-programmatically)。
 
 
 #### JsCompressor
 
-默认只处理*.js类型的文件，支持额外的参数：
+对`js`资源进行压缩。`edp-build`使用的js压缩工具是`uglifyjs2`。默认只处理`*.js`文件。
 
-0. `files`
-1. `compressOptions`
-2. `mangleOptions`
-3. `sourceMapOptions`
+```
+new JsCompressor({
+    files: [ '*.js', '*.coffee' ]
+});
+```
 
-**files**的类型是`Array.<string>`，**默认值**是`[ '*.js' ]`。
+下面是`JsCompressor`的参数说明：
 
-**compressOptions**的类型是`Object`，如果不设置的话，默认值是：`{ "warnings": false }`。
+##### compressOptions
 
-**mangleOptions**的类型是`Object`，如果不设置的话，默认值是：`{ "except": [ 'require', 'exports', 'module' ] }`，也就是给变量重命名的时候，忽略这三个变量名。
+`Object`，压缩选项，默认值是：`{ "warnings": false }`。详细信息请参考[uglifyjs2 compress options](http://lisperator.net/uglifyjs/compress)
 
-**sourceMapOptions**的类型是`Object`，<del>现在不建议使用，功能支持的不完善</del>。
+##### mangleOptions
+
+`Object`，默认值是：`{ "except": [ 'require', 'exports', 'module' ] }`，也就是给变量重命名的时候，忽略这三个变量名。
+
+
+##### sourceMapOptions
+
+`Object`，<del>现在不建议使用，功能支持的不完善</del>
 
 
 #### ModuleCompiler
