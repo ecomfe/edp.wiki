@@ -45,15 +45,6 @@ new LessCompiler({
 })
 ```
 
-Processor在执行之前，首先需要从`PROJECT_FILESET`选出它需要处理的文件，选择的方式有两种：
-
-1. `exclude` + `include`的方式
-2. `files`的方式（**1.0.0版本引入**）
-
-对于第一种方式，主要是按照`exclude`的定义从`PROJECT_FILESET`过滤掉不需要处理的文件，不过前提是`include`的定义不包含那些需要过滤的文件，然后交给Processor去处理。例如：如果我写了`exclude: [ 'a.js' ]`，同时也写了`include: [ 'a.js' ]`，那么因为`include`里面有`a.js`的定义，所以`a.js`最后会被保留下来，不会被过滤掉。
-
-对于第二种方式，依次检查`files`里面定义的pattern，如果是`include`类型的pattern，那么把`PROJECT_FILESET`符合该pattern的内容都放到`RESULT_FILESET`集合中去；如果是`exclude`类型的pattern（以!开头），那么从`RESULT_FILESET`中删除符合该pattern的内容，最后把`RESULT_FILESET`交给Processor去处理。
-
 
 ### Builtin Processor
 
