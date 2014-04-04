@@ -232,18 +232,34 @@ new JsCompressor({
 
 #### ModuleCompiler
 
-默认只处理*.js类型的文件，主要的工作是将匿名模块改成有名模块，另外，按照配置信息对代码进行一些合并的工作。
+编译AMD模块。主要是将匿名模块具名化，并根据配置和依赖进行模块合并。默认只处理`*.js`。
 
-注意：如果最终发布的代码不需要对代码进行合并，那么就没有必要把匿名模块改成有名模块，因此也就没必要使用这个Processor。
+`ModuleCompiler`的处理需要一个模块配置文件，该模块配置文件必须是一个JSON文件，详情请参见`configFile`配置项说明。
 
-这个Processor支持额外的参数：
+注意：如果最终发布的代码不需要对代码进行合并，那么就没有必要将匿名模块具名化，因此也无需使用`ModuleCompiler`。
 
-1. `configFile`
-2. `getCombineConfig`
+```
+new ModuleCompiler({
+    configFile: 'my-module.conf'
+});
+```
 
-**configFile**的类型是`string`，**默认值**是`module.conf`。
+下面是`ModuleCompiler`的参数说明：
 
-**getCombineConfig**的类型是`function(Object|null):Object`，也就是接收一个`Object`或者`null`类型的参数，返回值是`Object`类型，ModuleCompiler在读取**合并模块配置项**的时候，主要参考两个地方：
+##### configFile
+
+模块配置文件，默认为`module.conf`。配置文件是一个`JSON`文件，允许包含以下属性：
+
+- `{string}``baseUrl` - 模块查找的根路径，相对于配置文件所在目录。
+- `{Object}``paths` - 特殊模块查找路径，相对于`baseUrl`
+- `{Array.<Object>}``packages` - 包引入配置，其中每个包配置`location`项的路径相对于`baseUrl`
+- `{Object}``combine` - 需要合并的模块，其中key为模块id，value为`{boolean}`或`Object`。
+
+`baseUrl`、`paths`、`packages`配置项为AMD标准配置项，详细说明请参考[AMD Common Config](https://github.com/amdjs/amdjs-api/blob/master/CommonConfig.md)或[ESL的配置文档](https://github.com/ecomfe/esl/blob/master/doc/config.md)
+
+##### getCombineConfig
+
+`function(Object=):Object`，接收一个`Object`，返回值是`Object`类型。ModuleCompiler在读取**合并模块配置项**的时候，主要参考两个地方：
 
 1. `module.conf`文件中的`combine`字段
 2. `getCombineConfig`函数的返回值
@@ -251,6 +267,8 @@ new JsCompressor({
 当我们发现配置了`getCombineConfig`之后，就会调用这个函数，传递的参数是`module.conf`中`combine`字段的值。
 
 ---
+
+##### 常见模块合并场景的配置方法
 
 当我们想要合并一些文件的时候，是以Module Id的维度来声明的。例如，当我们想要合并`src/common/main.js`中的代码，那么可以简单的在`module.conf`中配置：
 
@@ -305,57 +323,86 @@ define( "common/main", function( require ) {
 
 #### PathMapper
 
-PathMapper一般来说是最后一个Processor，主要是对最终输出的文件路径进行一些改动，主要是基于如下两个方面的考虑：
+对最终输出的文件路径进行一些改动。主要是基于如下两个方面的考虑：
 
 1. 项目中源码主要放在`src`目录，如果我们最终输出的代码里面还是保留`src`目录，就看起来很不正式
 2. 对最终输出的路径进行一些改动，可以一定程度上降低因为浏览器或者CDN缓存导致没有获取最新资源的问题
 
-这个Processor支持额外的参数：
+PathMapper一般做为最后一个Processor。
 
-1. `from`
-2. `to`
-3. `mapper`
-4. `replacements`
+下面是`PathMapper`的参数说明：
 
-**from**的类型是`string`，**默认值**是`src`。它用来设置应该替换哪个路径，一般都是配置成：`{ "from": "src" }`。
 
-**to**的类型是`string`，**默认值**是`asset`。它用来设置应该替换为什么路径，一般都是配置成：`{ "to": "asset" }`，当然如果需要的话，也可以配置成：`{ "to": "asset-" + SvnRevision() }`。
+##### from
 
-**mapper**的类型是`function(string):string`，可以理解为是加强版的from和to，如果单纯的配置from和to无法满足需求的话，可以配置这个参数：`function( value ){ return value.replace( from, to ) }`。
+`string`，**默认值**是`src`，用来设置替换的源路径，一般都是配置成：`{ "from": "src" }`。
 
-**replacements**的类型是`Array.<Object>`，这个参数的**默认值**如下：
+##### to
+
+`string`，**默认值**是`asset`，用来设置替换的目标路径，一般都是配置成：`{ "to": "asset" }`。
+
+有时候，我们希望多版本并存，以前的版本能够被保留，可以配置成：
+
+```
+// SvnRevision函数请自己实现
+{ 
+    "to": "asset-" + SvnRevision()
+}
+```
+
+##### mapper
+
+`function(string):string`，路径映射函数。可以理解为是加强版的from和to，如果单纯的配置`from`和`to`无法满足需求的话，可以配置mapper。
+
+```javascript
+new PathMapper({
+    mapper: function( value ) { 
+        return value.replace( from, to ) 
+    }
+});
+```
+
+##### replacements
+
+`Array.<Object>`，用于指定路径替换后相应资源的引用替换，比如将`html`中的`img`标签里`src`属性为`src/img`的替换成`asset/img`。replacements的默认值如下：
 
 ```
 replacements: [
     { type: 'html', tag: 'link', attribute: 'href', extnames: pageEntries },
     { type: 'html', tag: 'img', attribute: 'src', extnames: pageEntries },
     { type: 'html', tag: 'script', attribute: 'src', extnames: pageEntries },
-    { extnames: moduleEntries, replacer: 'module-config' },
+    { extnames: 'html', replacer: 'module-config' },
     { extnames: 'less,css', replacer: 'css' }
 ]
 ```
+
 前面三条规则应该可以猜出是什么意思，这里就不解释了；第四条规则指的是替换*.html中`require.config`的配置，比如把：`{ "baseUrl": "src" }`替换为`{ "baseUrl": "asset" }`；第五条规则是替换所有css文件中引用图片的路径。
 
-替换的时候只是替换本地文件的路径，如果路径是远程的资源，比如`http://`, `https://`, `//`就不会，也不应该处理。
+替换的时候只是替换相对路径的引用，如果路径是远程的资源，比如`http://`, `https://`, `//`就不会处理，也不应该处理。
 
 #### TplMerge
 
 这个Processor的作用是合并项目中出现过的模板资源，这样子在发布状态下就会尽可能的减少模板的请求。
 
-TplMerge支持的额外参数是：
+下面是`TplMerge`的参数说明：
 
-1. `pluginIds`
-2. `configFile`
-2. `outputPluginId`
-3. `outputType`
+##### pluginIds
 
-**pluginIds**的类型是`Array.<string>`，**默认值**是`[ 'tpl', 'er/tpl' ]`，数组中的每一项都是一个模板插件的Id，如果你的项目中模板插件的Id没有被包含在里面，那么就需要配置这个参数。
+`Array.<string>`，默认值是`[ 'tpl', 'er/tpl' ]`，数组中的每一项都是一个模板插件的Id，如果你的项目中模板插件的Id没有被包含在里面，那么就需要配置这个参数。
 
-**configFile**的类型是`string`，**默认值**是`module.conf`。
+##### configFile
 
-**outputType**的类型是`string`，如果想要把合并之后的模板输出为一个AMD的模块，那么请把这个参数的值设置为`js`，设置其它的值是不接受的。
+`string`，默认值是`module.conf`。详细请参考`ModuleCompiler`的`configFile`。
 
-**outputPluginId**的类型是`string`，如果合并之后，如果想要把合并之后的模板输出为一个AMD的模块，那么请把这个参数值设置为一个模板插件的Id，例如`jstpl`。因为使用`xhr`的方式加载模板的插件跟使用`require`的方式来加载模板的插件应该是不一样的，所以需要单独设置一下这个参数的值。
+##### outputType
+
+`string`，如果想要把合并之后的模板输出为一个AMD的模块，那么请把这个参数的值设置为`js`，设置其它的值是不接受的。
+
+##### outputPluginId
+
+`string`。
+
+如果合并之后，如果想要把合并之后的模板输出为一个AMD的模块，那么请把这个参数值设置为一个模板插件的Id，例如`jstpl`。因为使用`xhr`的方式加载模板的插件跟使用`require`的方式来加载模板的插件应该是不一样的，所以需要单独设置一下这个参数的值。
 
 注意：`outputType`和`outputPluginId`必须同时设置才会有效，否则没有效果。
 
@@ -366,17 +413,16 @@ TplMerge支持的额外参数是：
 
 #### AddCopyright
 
-这个Processor就是给最终输出的文件头部添加一个版权声明，它支持的额外参数是：
+给最终输出的文件头部添加一个版权声明。
 
-1. `files`
+默认给`css`、`less`、`js`文件添加版权声明。即`files`的默认值为`['*.css', '*.less', '*.js']`。
 
-**files**的类型是`Array.<string>`，**默认值**是`[ '*.css', '*.less', '*.js' ]`
-
-如果在项目的根目录，也就是`module.conf`文件所在的目录下面存在`copyright.txt`，那么会把这个文件的内容放到最终输出的文件头部；如果没有这个文件的话，那么会用默认的版权声明信息：
+如果在`构建配置文件`（通常为`edp-build-config.js`）同级目录下存在`copyright.txt`文件，则版权声明以该文件内容为准。否则将使用默认的版权声明信息：
 
 ```
 '/*! ' + new Date().getFullYear() + ' Baidu Inc. All Rights Reserved */\n'
 ```
+
 
 #### 不常用的Processor
 
