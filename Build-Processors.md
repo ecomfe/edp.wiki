@@ -48,7 +48,25 @@ new LessCompiler({
 
 ### Builtin Processor
 
-所有的内置模块可以从[这里](https://github.com/ecomfe/edp-build/tree/master/lib/processor)找到，任何一个Processor在使用之前都需要创建它的实例，然后再调用`process`方法处理文件。一些常用的Processor有自己的默认参数，因此大部分情况下创建实例的时候不需要传递任何参数，不过后续我们还是会介绍一下它的默认参数和可选参数。
+EDP内置了一些常用的`Processors`，基本能够满足前端项目的构建。包括：
+
+- AbstractProcessor - Processor基类，通常在自定义自己的Processor时用
+- MD5Renamer
+- Html2JsCompiler
+- StylusCompiler
+- JsCompressor
+- CssCompressor
+- LessCompiler
+- PathMapper
+- ModuleCompiler
+- VariableSubstitution
+- ManifestCompiler
+- AddCopyright
+- ReplaceDebug
+- TplMerge
+- StringReplaceProcessor
+
+任何一个Processor在使用之前都需要创建它的实例，然后再调用`process`方法处理文件。一些常用的Processor有自己的默认参数，因此大部分情况下创建实例的时候不需要传递任何参数，不过后续我们还是会介绍一下它的默认参数和可选参数。
 
 ```
 var options = { ... };
@@ -60,16 +78,25 @@ processor.process( file, context, finish );
 
 #### LessCompiler
 
-顾名思义，是用来处理`less`文件的，但是又不仅仅是用来处理`less`文件的，除了上面提到的文件选择参数`exclude`, `include`, `files`之外，还支持如下三个参数：
+编译`less`文件，并对其他文件中`less`资源的引用替换成编译后的`css`。具体有：
 
-1. `entryExtnames`
-2. `compileOptions`
-3. `less`
+1. \*.less编译为\*.css
+2. entryExtnames指定的那些文件，把`<link href="*.less">`替换为`<link href="*.css">`
+3. \*.js中通过插件引用\*.less的地方修改为\*.css
 
-**entryExtnames**的类型是`string`或者`Array.<string>`，**默认值**是：`html,htm,phtml,tpl,vm`。  
-如果类型是`string`的话，应该是以逗号分割的扩展名，例如：`html,htm,phtml,tpl,vm`；如果类型是`Array.<string>`的话，数组中的每一项应该是一个扩展名，例如：`[ 'html', 'htm', ... ]`。
+```
+new LessCompiler({
+    files: [ '*.less' ],
+    entryExtnames: 'html,php,tpl'
+});
+```
 
-**compileOptions**的类型是`Object`，用来给`less`编译的时候传递编译参数，默认会传递如下两个参数：
+
+下面是`LessCompiler`的参数说明：
+
+##### compileOptions
+
+`Object`。lessc编译参数，默认值为
 
 ```
 {
@@ -78,22 +105,30 @@ processor.process( file, context, finish );
 }
 ```
 
-如果想了解`less`还支持哪些参数，可以查看`less`相关的代码。不过比较常用的一个参数是`compress`，如果设置为`true`，那么编译出来的是css是压缩的，用来部分代替CssCompressor的功能。
+##### entryExtnames
 
-**less**的类型是自定义的`less`模块，因为`edp-build`有自己依赖的`less`版本，如果你的项目不想使用那个版本的话，那么可以自己提供一个`less`模块：
+`string` 或 `Array.<string>`，**默认值**是：`html,htm,phtml,tpl,vm`。
+
+如果类型是`string`的话，应该是以逗号分割的扩展名，例如：`html,htm,phtml,tpl,vm`；如果类型是`Array.<string>`的话，数组中的每一项应该是一个扩展名，例如：`[ 'html', 'htm', ... ]`。
+
+后缀名被匹配上的资源，将自动扫描里面对less资源引用的html link标签，将less资源替换成css。
+
+
+##### compress
+
+`boolean`，如果设置为`true`，那么编译出来的是css是压缩的。不建议启用此项，建议通过`CssCompressor`统一对CSS资源进行压缩。
+
+##### less
+
+`Object`，自定义的`less`模块。
+
+`edp-build`有自己依赖的`less`版本，如果你的项目不想使用那个版本的话，那么可以自己提供一个`less`模块：
 
 ```
-// edp-build-config.js
 new LessCompiler({
   less: require( "./tools/less" )
 })
 ```
-
-最后总结一下LessCompiler所做的事情是：
-
-1. \*.less编译为\*.css
-2. entryExtnames指定的那些文件，把`<link href="*.less">`替换为`<link href="*.css">`
-3. \*.js中通过插件引用\*.less的地方修改为\*.css
 
 #### StylusCompiler
 
