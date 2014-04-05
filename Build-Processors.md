@@ -49,27 +49,7 @@ new LessCompiler({
 
 ### Builtin Processor
 
-EDP内置了一些常用的`Processors`，基本能够满足前端项目的构建。包括：
-
-- MD5Renamer
-- StylusCompiler
-- JsCompressor
-- CssCompressor
-- LessCompiler
-- PathMapper
-- ModuleCompiler
-- VariableSubstitution
-- AddCopyright
-- TplMerge
-
-任何一个Processor在使用之前都需要创建它的实例，然后再调用`process`方法处理文件。一些常用的Processor有自己的默认参数，因此大部分情况下创建实例的时候不需要传递任何参数，不过后续我们还是会介绍一下它的默认参数和可选参数。
-
-```
-var options = { ... };
-var processor = new Processor( options );
-processor.process( file, context, finish );
-```
-
+EDP内置了一些常用的`Processors`，基本能够满足前端项目的构建。
 
 
 #### LessCompiler
@@ -481,5 +461,114 @@ new MD5Renamer( {
 
 对非`files`中匹配的资源的引用，将不做替换。上面的例子中，只有对main.less的引用会被替换，ui.less的引用不会被替换。
 
+
+
 ### Custom Processor
 
+
+有时，内置的Processor没法满足我们的需求。EDP BUILD的`配置文件`是一个`node module`。我们可以很灵活的在`配置文件`中自定义自己的Processor。
+
+下面的章节通过编写一个简单的`StringReplacer`，介绍了如何自定义自己的Processor：
+
+#### 第一步：写一个类，并继承于AbstractProcessor
+
+`配置文件`被EDP加载后，将通过`injectProcessor`方法往配置模块的`global`中注入`内置Processors`，其中包含了processor的抽象类`AbstractProcessor`。我们需要编写自己的Processor类，并通过原型继承的方式，从`AbstractProcessor`继承。
+
+```javascript
+function defineStringReplacer() {
+    function StringReplacer(options) {
+        AbstractProcessor.call(this, options);
+    }
+
+    StringReplacer.prototype = new AbstractProcessor();
+    StringReplacer.prototype.name = 'StringReplacer';
+    return StringReplacer;
+}
+```
+
+我们需要为自己的Processor指定一个name，EDP在输出当前Build的过程时，会用到这个属性。
+
+注意：由于EDP在加载完`配置模块`后，才会进行`内置Processors`注入，所以直接在配置模块的下编写Processor类并继承会失败，因为这时`AbstractProcessor`还没有被注入。所以Processor类应编写在一个function内，并在未来执行（见第三步）。
+
+#### 第二步：编写process方法
+
+构建过程中，EDP会将每个被`files`选中的文件，都调用`process`方法进行处理。所以我们需要编写`process`方法：
+
+```javascript
+function defineStringReplacer() {
+    function StringReplacer(options) {
+        AbstractProcessor.call(this, options);
+    }
+
+    StringReplacer.prototype = new AbstractProcessor();
+    StringReplacer.prototype.name = 'StringReplacer';
+    StringReplacer.prototype.process = function (file, processContext, callback) {
+        if (this.from && this.to) {
+            file.setData(
+                file.data.replace(from, to)
+            );
+        }
+
+        callback();
+    };
+
+    return StringReplacer;
+}
+```
+
+我们来看看`process`方法的参数
+
+##### file
+
+`FileInfo`。EDP Build在读入文件时，会把文件包装成`FileInfo`对象，你可以通过`setData`方法更改数据内容。最后，EDP Build会根据这个`FileInfo`对象的状态进行输出。
+
+该对象包含以下属性：
+
+- data - 文件数据，文本文件时data为`string`，二进制文件时data为`Buffer`
+- extname - 文件扩展名
+- path - 文件路径，相对于构建目录
+- fullPath - 文件完整路径
+- fileEncoding - 文件的文本编码类型
+- outputPath - 输出路径，修改此项可以更改文件输出目标
+
+##### processContext
+
+`ProcessContext`。构建处理运行时，该对象包含一些运行的基本环境信息。
+
+- baseDir - 构建基础目录
+- exclude - 构建排除文件列表
+- outputDir - 构建输出目录
+- fileEncodings - 文件编码表
+
+##### callback
+
+`function`。当前文件处理完成的回调函数。
+
+由于处理过程可能是异步的（比如less只提供了异步编译接口），所以，处理完成后需要手工调用`callback`，告诉EDP`当前文件的处理已经完成`。
+
+
+#### 第三步：使用自己的Processor
+
+我们可以在`getProcessors`方法中，初始化自己的Processor类，并使用它。
+
+```javascript
+exports.getProcessors = function () {
+    var StringReplacer = defineStringReplacer();
+
+    return [
+        new LessCompiler({
+            // ...
+        }),
+        new CssCompressor({
+            // ...
+        }),
+        new StringReplacer({
+            files: [ 'index.html' ],
+            from: 'oldvalue',
+            to: 'newvalue'
+        })
+    ];
+};
+```
+
+至此，我们已经完成了自己的Processor的开发和使用。
