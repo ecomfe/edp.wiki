@@ -6,15 +6,16 @@ EDP很重要的一个功能就是通过`edp build`来构建项目。在[构建�
 
 * [文件选择](#%E6%96%87%E4%BB%B6%E9%80%89%E6%8B%A9)
 * [Builtin Processor](#builtin-processor)
-	* [LessCompiler](#lesscompiler)
-	* [StylusCompiler](#styluscompiler)
-	* [CssCompressor](#csscompressor)
-	* [JsCompressor](#jscompressor)
-	* [ModuleCompiler](#modulecompiler)
-	* [PathMapper](#pathmapper)
-	* [TplMerge](#tplmerge)
-	* [AddCopyright](#addcopyright)
-	* [不常用的Processor](#%E4%B8%8D%E5%B8%B8%E7%94%A8%E7%9A%84processor)
+    * [LessCompiler](#lesscompiler)
+    * [StylusCompiler](#styluscompiler)
+    * [CssCompressor](#csscompressor)
+    * [JsCompressor](#jscompressor)
+    * [ModuleCompiler](#modulecompiler)
+    * [PathMapper](#pathmapper)
+    * [TplMerge](#tplmerge)
+    * [AddCopyright](#addcopyright)
+    * [VariableSubstitution](#variablesubstitution)
+    * [MD5Renamer](#md5renamer)
 * [Custom Processor](#custom-processor)
 
 ### 文件选择
@@ -29,7 +30,7 @@ EDP很重要的一个功能就是通过`edp build`来构建项目。在[构建�
 
 该属性从 **1.0.0版本** 开始引入。
 
-通过`Processor`的`files`属性可以为`Processor`选择需要处理的文件。`files`是一个`Array`，其中每一项是一个符合glob规则的`pattern string`。
+通过`Processor`的`files`参数可以为`Processor`选择需要处理的文件。每个`Processor`都支持`files`，其是一个`Array`，其中每一项是一个符合glob规则的`pattern string`。后续的各个`Processor`介绍将不再对`files`参数进行说明。
 
 每个`Processor`在开始处理前，其要处理的文件是一个`空集`，我们称作`PROCESS_FILES`。通过`files`的每一项`pattern` **按顺序** 选择文件。
 
@@ -50,9 +51,7 @@ new LessCompiler({
 
 EDP内置了一些常用的`Processors`，基本能够满足前端项目的构建。包括：
 
-- AbstractProcessor - Processor基类，通常在自定义自己的Processor时用
 - MD5Renamer
-- Html2JsCompiler
 - StylusCompiler
 - JsCompressor
 - CssCompressor
@@ -60,11 +59,8 @@ EDP内置了一些常用的`Processors`，基本能够满足前端项目的构�
 - PathMapper
 - ModuleCompiler
 - VariableSubstitution
-- ManifestCompiler
 - AddCopyright
-- ReplaceDebug
 - TplMerge
-- StringReplaceProcessor
 
 任何一个Processor在使用之前都需要创建它的实例，然后再调用`process`方法处理文件。一些常用的Processor有自己的默认参数，因此大部分情况下创建实例的时候不需要传递任何参数，不过后续我们还是会介绍一下它的默认参数和可选参数。
 
@@ -423,11 +419,67 @@ replacements: [
 '/*! ' + new Date().getFullYear() + ' Baidu Inc. All Rights Reserved */\n'
 ```
 
+#### VariableSubstitution
 
-#### 不常用的Processor
+将文本文件里`{edp-variable:variableName}`相应部分替换成相应`variableName`的值。通常用于为页面的资源引用附加版本号。
 
-下面的几个Processor从实际的项目中来看，都不太常用，因此这里不详细介绍它们的用法了。
+```javascript
+new VariableSubstitution({
+    files: ['*.html'],
+    variables: {
+        version: '1.0.0'
+    }
+});
 
-VariableSubstitution，StringReplaceProcessor，ManifestCompiler，Html2JsCompiler，MD5Renamer，ReplaceDebug
+/* 
+html里：
+<link rel="stylesheet" href="main.css?{edp-variable:version}">
+会被替换成：
+<link rel="stylesheet" href="main.css?1.0.0">
+*/
+```
+
+
+下面是`VariableSubstitution`的参数说明：
+
+##### variables
+
+`Object`，用于声明各个变量的值。
+
+
+#### MD5Renamer
+
+将静态文件根据`MD5`摘要命名，并且替换html和css中对该资源的引用地址。
+
+以`MD5`命名通常有利于浏览器缓存，甚至可以在HTTP头声明该资源永久缓存。`MD5Renamer`将生成一个内容完全相同，名称为`MD5`摘要的文件。原文件将保留，不做删除。
+
+`MD5Renamer`通常放在Processor链的倒数第二的位置，`PathMapper`前。
+
+```javascript
+new MD5Renamer( {
+    files: [ 
+        "src/common/css/main.less"
+    ],
+    replacements: {
+        html: [
+            "index.html"
+        ]
+    }
+} )
+```
+
+下面是`MD5Renamer`的参数说明：
+
+##### replacements
+
+`Object`，要替换的资源配置。该对象只支持`html`和`css`两个属性，分别是`Array.<string>`。
+
+不同类型的资源，将进行不同的替换：
+
+- 对于`html`，替换script的src、img的src、link的href
+- 对于`css`，只替换url()
+
+对非`files`中匹配的资源的引用，将不做替换。上面的例子中，只有对main.less的引用会被替换，ui.less的引用不会被替换。
 
 ### Custom Processor
+
