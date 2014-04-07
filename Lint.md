@@ -9,7 +9,6 @@ EDP内置并封装了`jshint`工具，通过`jshint`命令：`edp jshint`，能�
 ```
 $ edp jshint
 
-edp jshint
 edp INFO main.js
 edp WARN → line 149, col 12: Strings must use singlequote.
 edp WARN → line 529, col 9: Empty block.
