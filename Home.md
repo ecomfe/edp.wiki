@@ -8,7 +8,7 @@ EDP是一个基于Node.JS与NPM的企业级前端应用的开发平台，主要�
 + 代码检测
 + ......
 
-EDP允许用户自定义自己的扩展。当默认提供的工具无法完全满足开发的需求时，用户可以开发自己的[扩展命令](Edp-Commands#user-commands)。
+EDP允许用户自定义自己的扩展。当默认提供的工具无法完全满足开发的需求时，用户可以开发自己的扩展命令。
 
 更加详细了解EDP，请阅读下面的文档：
 
@@ -16,3 +16,6 @@ EDP允许用户自定义自己的扩展。当默认提供的工具无法完全�
 - [Package的查找、导入与更新](./Package-Manage)
 - [项目管理](./Project-Manage)
 - [项目构建](./Build)
+- [对前端代码进行静态检测](./Lint)
+- [使用WebServer进行调试](./WebServer)
+- [扩展自己的EDP命令](./Edp-Commands#user-commands)
