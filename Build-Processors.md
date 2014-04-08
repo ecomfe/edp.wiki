@@ -81,6 +81,8 @@ new LessCompiler({
 }
 ```
 
+如果想要输出的css是压缩之后的，可以添加参数`{ compress: true }`即可，一定程度上可以代替`CssCompressor`的功能.
+
 ##### entryExtnames
 
 `string` 或 `Array.<string>`，**默认值**是：`html,htm,phtml,tpl,vm`。
@@ -89,10 +91,10 @@ new LessCompiler({
 
 后缀名被匹配上的资源，将自动扫描里面对`less`资源的引用，替换成`css`。
 
+##### files
 
-##### compress
+`Array.<string>`，**默认值**是`[ '*.less', '*.js', *.entryExtnames ]`
 
-`boolean`，如果设置为`true`，那么编译出来的是css是压缩的。
 
 ##### less
 
@@ -136,21 +138,22 @@ new StylusCompiler({
 }
 ```
 
+如果想要输出的css是压缩之后的，可以添加参数`{ compress: true }`即可，一定程度上可以代替`CssCompressor`的功能.
+
 ##### entryExtnames
 
 请参考`LessCompiler`的`entryExtnames`参数说明。
 
 
-##### compress
+##### files
 
-`boolean`，如果设置为`true`，那么编译出来的是css是压缩的。
+请参考`LessCompiler`的`files`参数说明。
 
 ##### less
 
 `Object`，自定义的`stylus`模块。
 
 `edp-build`有自己依赖的`stylus`版本，如果不想使用该版本，可以自己提供一个`stylus`模块。使用方式参考LessCompiler。
-
 
 
 #### CssCompressor
@@ -179,6 +182,9 @@ new CssCompressor({
 
 如果想了解`clean-css`还支持哪些参数，可以查看[clean-css的参数说明](https://github.com/GoalSmashers/clean-css#how-to-use-clean-css-programmatically)。
 
+#### files
+
+`Array.<string>`，**默认值**是`[ '*.css' ]`。
 
 #### JsCompressor
 
@@ -191,6 +197,10 @@ new JsCompressor({
 ```
 
 下面是`JsCompressor`的参数说明：
+
+#### files
+
+`Array.<string>`，**默认值**是`[ '*.js' ]`。
 
 ##### compressOptions
 
@@ -221,6 +231,10 @@ new ModuleCompiler({
 ```
 
 下面是`ModuleCompiler`的参数说明：
+
+##### files
+
+`Array.<string>`，**默认值**是`[ '*.js' ]`。
 
 ##### configFile
 
@@ -269,13 +283,13 @@ define( "common/main", function( require ) {
 
 ---
 
-当我们在合并的过程中想要排除一些模块的时候，可以使用`exclude`或者`files`，例如：
+当我们在合并的过程中想要排除一些模块的时候，可以使用`files`，例如：
 
 ```
 {
     "combine": {
         "common/main": {
-            "files": [ "!er/**" ]
+            "files": [ "!er", "!er/**" ]
         }
     }
 }
@@ -284,13 +298,13 @@ define( "common/main", function( require ) {
 
 ---
 
-当我们在合并的过程中想要显式的加入一些模块的时候，可以使用`include`或者`files`，例如：
+当我们在合并的过程中想要显式的加入一些模块的时候，可以使用`files`，例如：
 
 ```
 {
     "combine": {
         "common/main": {
-            "files": [ "esui/**" ]
+            "files": [ "esui", "esui/**" ]
         }
     }
 }
@@ -362,13 +376,17 @@ replacements: [
 
 下面是`TplMerge`的参数说明：
 
+##### files
+
+`Array.<string>`，**默认值**是`[ 'src/**/*.js' ]`。
+
 ##### pluginIds
 
-`Array.<string>`，默认值是`[ 'tpl', 'er/tpl' ]`，数组中的每一项都是一个模板插件的Id，如果你的项目中模板插件的Id没有被包含在里面，那么就需要配置这个参数。
+`Array.<string>`，**默认值**是`[ 'tpl', 'er/tpl' ]`，数组中的每一项都是一个模板插件的Id，如果你的项目中模板插件的Id没有被包含在里面，那么就需要配置这个参数。
 
 ##### configFile
 
-`string`，默认值是`module.conf`。详细请参考`ModuleCompiler`的`configFile`。
+`string`，**默认值**是`module.conf`。详细请参考`ModuleCompiler`的`configFile`。
 
 ##### outputType
 
