@@ -44,7 +44,7 @@ EDP的构建过程分成3步：
 
 ### 通过配置进行自定义构建
 
-运行`edp build`时，默认使用的`配置文件`为当前目录下的`edp-build-config.js`。如果该文件不存在，将使用`默认配置`。你可以新建一个`edp-build-config.js`，或者使用其他文件名，在运行命令时通过`--config`参数指定。
+运行`edp build`时，默认使用的`配置文件`为当前目录下的`edp-build-config.js`。如果该文件不存在，将使用[默认配置](https://github.com/ecomfe/edp-build/blob/1.0.0-dev/lib/config.js)。你可以新建一个`edp-build-config.js`，或者使用其他文件名，在运行命令时通过`--config`参数指定。
 
 配置文件是一个`node module`，EDP在构建时将`require`它，所以，配置文件后缀必须为`.js`。
 
