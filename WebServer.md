@@ -506,7 +506,7 @@ exports.proxyMap = {
 
 在html代码的body结束标签前增加下面一个script标签
 ```html
-<script src="http://options.ip:options.port/livereload.js"></script>
+<script src="http://{options.ip}:{options.port}/livereload.js"></script>
 ```
 
 
