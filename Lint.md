@@ -22,7 +22,7 @@ edp WARN → line 14, col 59: 'config' is defined but never used.
 
 #### 自定义jshint配置
 
-EDP自定义了一套`jshint`的配置，如果想使用自己的检测配置，可以在`当前目录`下建立`.jshintrc`文件。该文件是一个JSON文件，其中相关参数将与默认参数mixin。具体参数的含义请参考[JSHint Options](http://jshint.org/docs/options/)。
+EDP自定义了一套`jshint`的[配置](https://github.com/ecomfe/edp-lint/blob/1.0.0-dev/lib/js/config.js)，如果想使用自己的检测配置，可以在`当前目录`下建立`.jshintrc`文件。该文件是一个JSON文件，其中相关参数将与默认参数mixin。具体参数的含义请参考[JSHint Options](http://jshint.org/docs/options/)。
 
 下面是一个`.jshintrc`的简单例子：
 
