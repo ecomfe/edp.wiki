@@ -13,8 +13,8 @@ EDP允许用户自定义自己的扩展。当默认提供的工具无法完全�
 更加详细了解EDP，请阅读下面的文档：
 
 - [安装](./Install)
-- [Package的查找、导入与更新](./Package-Manage)
-- [项目管理](./Project-Manage)
+- [Package的查找、导入与更新](./Package-Management)
+- [项目管理](./Project-Management)
 - [项目构建](./Build)
 - [对前端代码进行静态检测](./Lint)
 - [使用WebServer进行调试](./WebServer)
