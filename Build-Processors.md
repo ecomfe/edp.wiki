@@ -16,6 +16,7 @@ EDP很重要的一个功能就是通过`edp build`来构建项目。在[构建�
     * [AddCopyright](#addcopyright)
     * [VariableSubstitution](#variablesubstitution)
     * [MD5Renamer](#md5renamer)
+    * [OutputCleaner](#outputcleaner)
 * [Custom Processor](#custom-processor)
 
 ### 文件选择
@@ -479,7 +480,15 @@ new MD5Renamer( {
 
 对非`files`中匹配的资源的引用，将不做替换。上面的例子中，只有对main.less的引用会被替换，ui.less的引用不会被替换。
 
+#### OutputCleaner
 
+如果观察最终输出的`output`目录中的文件，你可能会发现可能存在一些完全用不到的文件，例如`*.less`，`*.styl`，如果你想进一步优化的输出的内容，可以使用这个Processor来删除一些明确不需要的文件。
+
+下面是`OutputCleaner`的参数说明：
+
+##### files
+
+`Array.<string>`，**默认值**是：`[ '*.less', '*.styl', '*.ts', '*.coffee' ]`
 
 ### Custom Processor
 
