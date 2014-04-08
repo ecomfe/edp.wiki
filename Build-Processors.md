@@ -20,7 +20,7 @@ EDP很重要的一个功能就是通过`edp build`来构建项目。在[构建�
 
 ### 文件选择
 
-构建的`输入`阶段，`edp builder`会扫描项目中的所有文件，然后根据`配置文件`中定义的`exports.exclude`过滤掉不需要的文件，剩下的文件集合我们称作`BUILD_FILES`。
+在`输入`阶段，`edp build`会扫描项目中的所有文件，然后根据`配置文件`中定义的`exports.exclude`过滤掉不需要的文件，剩下的文件集合我们称作`BUILD_FILES`。
 
 在`处理`阶段，每个`Processor`在执行之前，需要从`BUILD_FILES`中选出它需要处理的文件。完成文件选择后，`Processor`将对`PROCESS_FILES`中的每个文件进行处理。
 
