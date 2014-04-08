@@ -1,4 +1,4 @@
-EDP很重要的一个功能就是通过`edp build`来构建项目。在[构建过程](Build#%E6%9E%84%E5%BB%BA%E8%BF%87%E7%A8%8B)中，`处理`阶段，对资源的处理主要由一个或多个Processors完成。Processor直接是链式的串行处理过程，每个Processor处理的是上一个Processor处理后的结果。
+EDP很重要的一个功能就是通过`edp build`来构建项目。在[构建过程](Build#%E6%9E%84%E5%BB%BA%E8%BF%87%E7%A8%8B)中，`处理`阶段，对资源的处理主要由一个或多个Processor完成。Processor直接是链式的串行处理过程，每个Processor处理的是上一个Processor处理后的结果。
 
 本文主要介绍EDP内置的Processors的一些用法，以及如何自定义自己的Processor。
 
