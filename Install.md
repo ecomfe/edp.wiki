@@ -1,10 +1,17 @@
-
 ### 安装EDP
 
 EDP通过npm发布到npmjs.org上的。通过`npm install`命令可以进行安装。`-g`是安装的必须选项。在Linux/Mac平台下，全局安装可能需要`sudo`。
 
+如果因为npmjs.org的不稳定导致无法安装成功，可以考虑先安装cnpm，后续都通过cnpm来安装。安装cnpm的方式如下：
+
 ```
-$ [sudo] npm install -g edp
+$ [sudo] npm install cnpm -g --registry=http://r.cnpmjs.org
+```
+
+然后再安装edp的时候就可以直接用cnpm了。
+
+```
+$ [sudo] cnpm install -g edp
 ```
 
 安装成功后，可以通过下面的命令，检测当前edp的版本号。
