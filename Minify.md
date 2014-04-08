@@ -6,4 +6,4 @@
 * JSON：使用`JSON.stringify` & `JSON.parse`
 * HTML：使用`html-minifier`
 
-具体使用请看 [README](https://github.com/ecomfe/edp-minify/blob/master/README.md)
+具体使用请看 [README](https://github.com/ecomfe/edp-minify/blob/master/README.md)  
