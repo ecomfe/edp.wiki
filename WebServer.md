@@ -2,6 +2,47 @@ EDP自带了一个小型的`WebServer`，用于前端开发时的调试工作。
 
 注意：该`WebServer`设计时并未充分考虑抗压性和健壮性， **不得** 用于线上服务。
 
+### 目录
+
+* [启动WebServer](#%E5%90%AF%E5%8A%A8webserver)
+* [指定监听端口](#%E6%8C%87%E5%AE%9A%E7%9B%91%E5%90%AC%E7%AB%AF%E5%8F%A3)
+* [指定WebServer配置文件](#%E6%8C%87%E5%AE%9Awebserver%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6)
+* [配置WebServer](#%E9%85%8D%E7%BD%AEwebserver)
+	* [port](#port)
+	* [directoryIndexes](#directoryindexes)
+	* [documentRoot](#documentroot)
+	* [injectResource](#injectresource)
+	* [getLocations](#getlocations) 
+* [资源处理函数](#%E8%B5%84%E6%BA%90%E5%A4%84%E7%90%86%E5%87%BD%E6%95%B0)
+* [内置资源处理函数](#%E5%86%85%E7%BD%AE%E8%B5%84%E6%BA%90%E5%A4%84%E7%90%86%E5%87%BD%E6%95%B0)
+	* [file](#file)
+	* [content](#content)
+	* [header](#header)
+	* [contentType](#contenttype)
+	* [json](#json)
+	* [jsonp](#jsonp)
+	* [dumpRequest](#dumprequest)
+	* [redirect](#redirect)
+	* [less](#less)
+	* [autoless](#autoless)
+	* [stylus](#stylus)
+	* [autostylus](#autostylus)
+	* [autocss](#autocss)
+	* [coffee](#coffee)
+	* [autocoffee](#autocoffee)
+	* [php](#php)
+	* [proxy](#proxy)
+	* [proxyNoneExists](#proxynoneexists)
+	* [html2js](#html2js)
+	* [livereload](#livereload)
+	* [listDirectory](#listdirectory)
+	* [addRequestHeader](#addrequestheader)
+	* [write](#write)
+	* [home](#home)
+	* [delay](#delay)
+	* [empty](#empty)
+
+
 ### 启动WebServer
 
 通过下面的命令，将根据默认的配置文件，启动`WebServer`。在`默认`情况下，`WebServer`使用`8848`端口，并且将`当前目录`做为DocumentRoot。
