@@ -84,17 +84,26 @@ new LessCompiler({
 
 如果想要输出的css是压缩之后的，可以添加参数`{ compress: true }`即可，一定程度上可以代替`CssCompressor`的功能.
 
-##### entryExtnames
+##### entryFiles
 
-`string` 或 `Array.<string>`，**默认值**是：`html,htm,phtml,tpl,vm`。
+`Array.<string>`，less入口文件选择，规则与`files`相同。 **默认值** 是：
 
-如果类型是`string`的话，应该是以逗号分割的扩展名，例如：`html,htm,phtml,tpl,vm`；如果类型是`Array.<string>`的话，数组中的每一项应该是一个扩展名，例如：`[ 'html', 'htm', ... ]`。
+```javascript
+[ 
+    '*.html', 
+    '*.htm', 
+    '*.phtml',
+    '*.tpl',
+    '*.vm',
+    '*.js' 
+]
+```
 
-后缀名被匹配上的资源，将自动扫描里面对`less`资源的引用，替换成`css`。
+被匹配上的文件被称为less入口文件。`LessCompiler`将自动扫描里面对`less`资源的引用，替换成`css`。
 
 ##### files
 
-`Array.<string>`，**默认值**是`[ '*.less', '*.js', *.entryExtnames ]`
+`Array.<string>`，**默认值**是`[ '*.less' ]`
 
 
 ##### less
@@ -141,20 +150,20 @@ new StylusCompiler({
 
 如果想要输出的css是压缩之后的，可以添加参数`{ compress: true }`即可，一定程度上可以代替`CssCompressor`的功能.
 
-##### entryExtnames
+##### entryFiles
 
-请参考`LessCompiler`的`entryExtnames`参数说明。
+请参考`LessCompiler`的`entryFiles`参数说明。
 
 
 ##### files
 
 请参考`LessCompiler`的`files`参数说明。
 
-##### less
+##### stylus
 
 `Object`，自定义的`stylus`模块。
 
-`edp-build`有自己依赖的`stylus`版本，如果不想使用该版本，可以自己提供一个`stylus`模块。使用方式参考LessCompiler。
+`edp-build`有自己依赖的`stylus`版本，如果不想使用该版本，可以自己提供一个`stylus`模块。使用方式参考`LessCompiler`。
 
 
 #### CssCompressor
