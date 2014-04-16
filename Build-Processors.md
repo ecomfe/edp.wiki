@@ -217,7 +217,7 @@ new JsCompressor({
 
 ##### compressOptions
 
-`Object`，压缩选项，默认值是：`{ "warnings": false }`。详细信息请参考[uglifyjs2 compress options](http://lisperator.net/uglifyjs/compress)
+`Object`，压缩选项，默认值是：`{ "warnings": false, "conditionals": false }`。详细信息请参考[uglifyjs2 compress options](http://lisperator.net/uglifyjs/compress)
 
 ##### mangleOptions
 
