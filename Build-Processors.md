@@ -18,6 +18,9 @@ EDP很重要的一个功能就是通过`edp build`来构建项目。在[构建�
     * [MD5Renamer](#md5renamer)
     * [OutputCleaner](#outputcleaner)
 * [Custom Processor](#custom-processor)
+	* [Processor的运行过程](#processor%E7%9A%84%E8%BF%90%E8%A1%8C%E8%BF%87%E7%A8%8B)
+	* [通过Object自定义processor](#%E9%80%9A%E8%BF%87object%E8%87%AA%E5%AE%9A%E4%B9%89processor)
+	* [从AbstractProcessor继承自定义processor](#%E4%BB%8Eabstractprocessor%E7%BB%A7%E6%89%BF%E8%87%AA%E5%AE%9A%E4%B9%89processor)
 
 ### 文件选择
 
