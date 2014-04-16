@@ -302,7 +302,7 @@ define( "common/main", function( require ) {
 {
     "combine": {
         "common/main": {
-            "files": [ "!er", "!er/**" ]
+            "files": [ "!~er" ]
         }
     }
 }
@@ -317,7 +317,7 @@ define( "common/main", function( require ) {
 {
     "combine": {
         "common/main": {
-            "files": [ "esui", "esui/**" ]
+            "files": [ "~esui" ]
         }
     }
 }
