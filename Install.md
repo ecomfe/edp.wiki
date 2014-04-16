@@ -2,7 +2,11 @@
 
 EDP通过npm发布到npmjs.org上的。通过`npm install`命令可以进行安装。`-g`是安装的必须选项。在Linux/Mac平台下，全局安装可能需要`sudo`。
 
-如果因为npmjs.org的不稳定导致无法安装成功，可以考虑先安装cnpm，后续都通过cnpm来安装。安装cnpm的方式如下：
+如果因为npmjs.org的不稳定导致无法安装成功，可以考虑如下的方式：
+
+**使用cnpm安装**
+
+需要先安装cnpm，后续都通过cnpm来安装。安装cnpm的方式如下：
 
 ```
 $ [sudo] npm install cnpm -g --registry=http://r.cnpmjs.org
@@ -14,11 +18,26 @@ $ [sudo] npm install cnpm -g --registry=http://r.cnpmjs.org
 $ [sudo] cnpm install -g edp
 ```
 
+**使用内网npm镜像来安装**
+
+内网的npm镜像是<http://npm.internal.baidu.com>，如果在公司内网的话，使用这个镜像安装起来会很快。
+
+```
+$ npm config set registry http://npm.internal.baidu.com
+$ [sudo] npm i -g edp edp-build edp-webserver
+```
+
+---
+
 安装成功后，可以通过下面的命令，检测当前edp的版本号。
 
 ```
 $ edp -v
-edp version 1.0.3
+edp@1.0.0-beta.11 /Users/leeight/local/leeight.github.com/edp-cli/edp
+Builtin Commands:
+   ...
+User Commands:
+   ...
 ```
 
 ### 查看EDP当前支持的命令列表
