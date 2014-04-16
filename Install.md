@@ -4,21 +4,21 @@ EDP通过npm发布到npmjs.org上的。通过`npm install`命令可以进行安�
 
 如果因为npmjs.org的不稳定导致无法安装成功，可以考虑如下的方式：
 
-**使用cnpm安装**
+#### 使用cnpm安装
 
 需要先安装cnpm，后续都通过cnpm来安装。安装cnpm的方式如下：
 
 ```
-$ [sudo] npm install cnpm -g --registry=http://r.cnpmjs.org
+$ [sudo] npm i cnpm -g --registry=http://r.cnpmjs.org
 ```
 
 然后再安装edp的时候就可以直接用cnpm了。
 
 ```
-$ [sudo] cnpm install -g edp
+$ [sudo] cnpm i -g edp
 ```
 
-**使用内网npm镜像来安装**
+#### 使用内网npm镜像来安装
 
 内网的npm镜像是<http://npm.internal.baidu.com>，如果在公司内网的话，使用这个镜像安装起来会很快。
 
@@ -52,6 +52,26 @@ Builtin Commands:
   link                 Create symlink and debug edp user command
   unlink               Delete the edp user command symlink
 ```
+
+默认安装的edp只有很少的几个命令，如果你想一次性的安装更多的命令，可以使用如下的方式：
+
+```
+$ [sudo] npm i -g edp edp-buld edp-webserver edpx-bcs
+```
+
+安装成功之后，执行`edp -v`就可以看到安装的Package了。
+
+**注意**：当执行edp命令的时候，如果不存在，**第一次**会自动安装。如果使用自动安装的方式。如果你安装edp的时候，使用了`sudo`，那么第一次安装edp扩展的时候，也是需要带有`sudo`的。例如：
+
+```
+sudo edp install edpx-foo
+```
+
+```
+sudo edp add
+```
+
+成功安装了扩展之后，之后使用就不需要带有sudo了。
 
 ### 查看命令帮助
 
