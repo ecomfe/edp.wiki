@@ -296,13 +296,13 @@ define( "common/main", function( require ) {
 
 ---
 
-当我们在合并的过程中想要排除一些模块的时候，可以使用`files`，例如：
+当我们在合并的过程中想要排除一些模块的时候，可以使用`modules`，例如：
 
 ```
 {
     "combine": {
         "common/main": {
-            "files": [ "!~er" ]
+            "modules": [ "!~er" ]
         }
     }
 }
@@ -311,13 +311,13 @@ define( "common/main", function( require ) {
 
 ---
 
-当我们在合并的过程中想要显式的加入一些模块的时候，可以使用`files`，例如：
+当我们在合并的过程中想要显式的加入一些模块的时候，可以使用`modules`，例如：
 
 ```
 {
     "combine": {
         "common/main": {
-            "files": [ "~esui" ]
+            "modules": [ "~esui" ]
         }
     }
 }
