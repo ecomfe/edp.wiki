@@ -105,7 +105,7 @@ edp默认提供的User Commands包括`edpx-bcs`, `edpx-add`, `edpx-ub-ria`。如
 
 1. git clone https://github.com/ecomfe/edpx-seed.git
 2. cd edpx-seed
-3. edp link
+3. npm link .
 
 此时执行`edp`，就能在User Command的部分看到如下内容了
 
