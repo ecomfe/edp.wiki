@@ -116,6 +116,8 @@ exports.injectProcessor = function ( processors ) {
 
 排除文件，`{Array}`。该数组里匹配上的每一项，在构建的`输入`阶段就会被排除，所以，被排除的文件也不会进入后续的`处理`和`输出`阶段。
 
+数组中的每一项可以是符合[minimatch](https://www.npmjs.org/package/minimatch)规则的pattern，也可以是正则表达式。
+
 #### fileEncodings
 
 在处理输入文件的过程中，`edp`默认所有的**文本文件**都是`utf-8`编码的，如果有一些特殊编码的文件，需要在这个参数中声明，这样子才能保证输出的时候文件编码保持不变。
