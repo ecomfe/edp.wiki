@@ -116,7 +116,18 @@ exports.injectProcessor = function ( processors ) {
 
 排除文件，`{Array}`。该数组里匹配上的每一项，在构建的`输入`阶段就会被排除，所以，被排除的文件也不会进入后续的`处理`和`输出`阶段。
 
-数组中的每一项可以是符合[minimatch](https://www.npmjs.org/package/minimatch)规则的pattern，也可以是正则表达式。
+数组中的每一项可以是符合[minimatch](https://www.npmjs.org/package/minimatch)规则的pattern，也可以是正则表达式。例如我只想排除到项目根目录下面的tool目录，而不是所有的tool目录，就可以这么写：
+
+```javascript
+exports.exclude = [
+    /^tool\//,
+    'Thumbs.db',
+    '.DS_Store',
+    '*.tmp',
+    '*.bak',
+    '*.swp'
+];
+```
 
 #### fileEncodings
 
