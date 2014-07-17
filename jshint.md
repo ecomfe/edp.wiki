@@ -1,0 +1,69 @@
+<http://jshint.com/docs/options/>
+
+### Enforcing options
+
+通知jshint多检查一些内容，可能会输出很多警告.
+
+|配置项|描述|edp jshint默认值|默认值解释|
+|-----|---|---------------|---------|
+|bitwise|禁止使用`^`或者`\|`操作符，因为在JS中这种用法并不常见，大部分情况下都是因为手误把`&&`写成了`&`|false|不禁止，可以使用|
+|camelcase|强制所有的变量命名遵循驼峰规范或者常量命名的方式|true|遵循编码规范|
+|curly|禁止省略大括号即便循环或者分支里面只有一条语句|true|遵循编码规范|
+|eqeqeq|禁止使用`==`或者`!=`，推荐使用`===`或者`!==`|true|遵循编码规范|
+|es3|是否使用ECMAScript3的规范|true|需要支持低版本的IE浏览器|
+|forin|禁止使用`for in`表达式|false|允许使用|
+|freeze|禁止修改原生对象prototype中的方法|true|禁止修改|
+|immed|Prohibits the use of immediate function invocations without wrapping them in parentheses. |true|方便代码的理解|
+|indent|tab的缩进宽度|4|遵循编码规范|
+|latedef|禁止使用未定义的变量|nofunc|遵循编码规范，排除函数的声明|
+|newcap|构造函数的首字母大写|true|遵循编码规范|
+|noarg|禁止使用arguments.caller和arguments.callee|true|影响JS引擎对代码的优化|
+|noempty|This option warns when you have an empty block in your code|true|方便维护代码|
+|nonbsp|This option warns about "non-breaking whitespace" characters.|true|对于非utf-8编码的页面可能会有影响|
+|nonew|禁止忽略构造函数的返回值，例如：`new MyConstructor();`应该修改为`MyConstructor()`|true|遵循编码规范|
+|plusplus|禁止使用`++`和`--`|false|允许使用|
+|quotmark|双引号，单引号|single|遵循编码规范|
+|undef|禁止使用显式未定义的变量，对比`latedef`|true|避免拼写错误，以及不小心创建了全局变量|
+|unused|未使用的变量给出警告|vars|对于定义未使用的局部变量给出警告|
+|strict|所有的函数运行在ES5的strict模式|false|对开发有影响|
+|maxparams|最多的形参个数|20|应该足够了|
+|maxdepth|This option lets you control how nested do you want your blocks to be|6|太多了就需要重构代码了|
+|maxlen|每行代码的最多字符数|120|遵循编码规范|
+
+### Relaxing options
+
+通知jshint少检查一些内容，可能会减少警告的输出.
+
+
+|配置项|描述|edp jshint默认值|默认值解释|
+|-----|---|---------------|---------|
+|asi|语句末尾缺少分号的时候，忽略警告|false|该加分号的地方还是要添加的|
+|boss|This option suppresses warnings about the use of assignments in cases where comparisons are expected.|true|允许这种写法<br>for (var i = 0, person; person = people[i]; i++) {}|
+|debug|忽略debugger语句|false|禁止出现debugger|
+|eqnull|忽略`== null`的警告，参考`eqeqeq`|true|允许`null == undefined`|
+|esnext|使用ES6的语法|false|太高级了，用不来|
+|evil|忽略时候eval时候的警告|false|遵循编码规范，禁止使用eval|
+|expr|不懂|true|不懂|
+|funcscope|suppresses warnings about declaring variables inside of control structures while accessing them later from the outside|false|遵循编码规范|
+|globalstrict|忽略全局strict模式下面的警告|false|太高级了，用不来|
+|iterator|忽略使用`__iterator__`的警告|false|浏览器支持的问题|
+|lastsemic|忽略缺少分号的警告|true|常见的写法：<br>var name = (function() { return 'Anton' }());|
+|laxbreak|suppresses most of the warnings about possibly unsafe line breakings in your code|true|不懂|
+|laxcomma|suppresses warnings about comma-first coding style|false|遵循编码规范|
+|loopfunc|循环体中允许定义函数|false|不允许，很容易出现跟预期不一致的代码|
+|multistr|忽略多行字符串的警告|false|遵循编码规范|
+|proto|忽略使用`__proto__`的警告|false|不允许使用，因为兼容性的问题|
+|shadow|忽略覆盖外层作用域同名变量的警告|true|常见的写法|
+|sub|suppresses warnings about using [] notation when it can be expressed in dot notation|true|从接口中获取数据的时候，经常有 item['foo_bar'] 的写法|
+|supernew|忽略一些奇怪构造函数的警告|false|遵循编码规范|
+|validthis|忽略在非构造函数中使用`this`的警告|true|常见的写法|
+
+### Environments
+
+通知jshint预定义一些全局变量
+
+
+|配置项|描述|edp jshint默认值|默认值解释|
+|-----|---|---------------|---------|
+|browser|document,navigator等等|true|不解释|
+|devel|console,alert等等|true|不解释|
