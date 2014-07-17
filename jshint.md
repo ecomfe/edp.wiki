@@ -14,7 +14,6 @@
 |forin|禁止使用`for in`表达式|false|允许使用|
 |freeze|禁止修改原生对象prototype中的方法|true|禁止修改|
 |immed|Prohibits the use of immediate function invocations without wrapping them in parentheses. |true|方便代码的理解|
-|indent|tab的缩进宽度|4|遵循编码规范|
 |latedef|禁止使用未定义的变量|nofunc|遵循编码规范，排除函数的声明|
 |newcap|构造函数的首字母大写|true|遵循编码规范|
 |noarg|禁止使用arguments.caller和arguments.callee|true|影响JS引擎对代码的优化|
