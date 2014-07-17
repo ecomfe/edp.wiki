@@ -1,3 +1,20 @@
+edp jshint是在jshint的基础上，基于我们的编码规范，配置了一些默认的参数，方便检查代码中可能存在的隐患。
+
+## 使用方式
+
+最常用的方式就是直接调用`edp jshint`，此时会递归的扫描当前目录下面的所有的js文件（忽略output, test, node_modules目录），然后依次检查得到的js文件。
+
+如果需要修改默认的参数配置，可以在执行目录下面添加`.jshintrc`，参数的内容参考下表即可。
+
+如果想要忽略某些文件，可以在执行目录下面添加`.jshintignore`，文件的内容类似`.gitignore`，例如：
+
+```
+foo/**
+bar/**
+```
+
+## 默认参数介绍
+
 <http://jshint.com/docs/options/>
 
 ### Enforcing options
@@ -14,7 +31,7 @@
 |forin|禁止使用`for in`表达式|false|允许使用|
 |freeze|禁止修改原生对象prototype中的方法|true|禁止修改|
 |immed|Prohibits the use of immediate function invocations without wrapping them in parentheses. |true|方便代码的理解|
-|latedef|禁止使用未定义的变量|nofunc|遵循编码规范，排除函数的声明|
+|latedef|禁止出现先使用，后定义的情况出现|nofunc|遵循编码规范，排除函数的声明。例如允许：<br>a();<br>function a(){}|
 |newcap|构造函数的首字母大写|true|遵循编码规范|
 |noarg|禁止使用arguments.caller和arguments.callee|true|影响JS引擎对代码的优化|
 |noempty|This option warns when you have an empty block in your code|true|方便维护代码|
@@ -22,7 +39,7 @@
 |nonew|禁止忽略构造函数的返回值，例如：`new MyConstructor();`应该修改为`MyConstructor()`|true|遵循编码规范|
 |plusplus|禁止使用`++`和`--`|false|允许使用|
 |quotmark|双引号，单引号|single|遵循编码规范|
-|undef|禁止使用显式未定义的变量，对比`latedef`|true|避免拼写错误，以及不小心创建了全局变量|
+|undef|禁止使用显式未声明的变量，对比`latedef`。如果所使用的变量在另外的文件中定义的，可以使用`/*global ... */`来声明|true|避免拼写错误，以及不小心创建了全局变量|
 |unused|未使用的变量给出警告|vars|对于定义未使用的局部变量给出警告|
 |strict|所有的函数运行在ES5的strict模式|false|对开发有影响|
 |maxparams|最多的形参个数|20|应该足够了|
@@ -43,13 +60,13 @@
 |esnext|使用ES6的语法|false|太高级了，用不来|
 |evil|忽略时候eval时候的警告|false|遵循编码规范，禁止使用eval|
 |expr|不懂|true|不懂|
-|funcscope|suppresses warnings about declaring variables inside of control structures while accessing them later from the outside|false|遵循编码规范|
+|funcscope|忽略在内部作用域定义变量但是在外部作用域使用相关变量的警告|false|遵循编码规范|
 |globalstrict|忽略全局strict模式下面的警告|false|太高级了，用不来|
 |iterator|忽略使用`__iterator__`的警告|false|浏览器支持的问题|
 |lastsemic|忽略缺少分号的警告|true|常见的写法：<br>var name = (function() { return 'Anton' }());|
-|laxbreak|suppresses most of the warnings about possibly unsafe line breakings in your code|true|不懂|
-|laxcomma|suppresses warnings about comma-first coding style|false|遵循编码规范|
-|loopfunc|循环体中允许定义函数|false|不允许，很容易出现跟预期不一致的代码|
+|laxbreak|忽略不安全的换行符导致的警告|true|遵循编码规范，减少无意义的报警|
+|laxcomma|忽略逗号前置编码风格的警告|false|遵循编码规范|
+|loopfunc|忽略循环体中定义函数的警告|false|不允许，很容易出现跟预期不一致的代码|
 |multistr|忽略多行字符串的警告|false|遵循编码规范|
 |proto|忽略使用`__proto__`的警告|false|不允许使用，因为兼容性的问题|
 |shadow|忽略覆盖外层作用域同名变量的警告|true|常见的写法|
@@ -66,3 +83,8 @@
 |-----|---|---------------|---------|
 |browser|document,navigator等等|true|不解释|
 |devel|console,alert等等|true|不解释|
+|wsh|ActiveXObject,XDomainRequest等等|true|不解释|
+|nonstandard|escape,unescape等等|true|不解释|
+|jquery|$,jQuery等等|true|不解释|
+
+couch,dojo,mootools,node,phantom,prototypejs,rhino,worker 默认是false，如果需要的话，可以在项目的`.jshintrc`文件中设置为true。
