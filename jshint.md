@@ -15,7 +15,8 @@ bar/**
 
 ## 默认参数介绍
 
-<http://jshint.com/docs/options/>
+1. <http://jshint.com/docs/options/>
+2. <https://github.com/ecomfe/edp-lint/tree/master/lib/js/config.js>
 
 ### Enforcing options
 
