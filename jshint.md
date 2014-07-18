@@ -45,7 +45,7 @@ var b = 20;
 ### .jshintrc
 
 如果代码中多个文件大量出现重复的错误，比如：`Expected '===' and instead saw '=='.`，但是又不想每个文件都去修改的话，可以
-通过在项目目录下面添加一个.jshintrc的配置文件，把`eqeqeq`设置为`false`来避免这个问题。
+通过在项目目录下面添加一个.jshintrc的配置文件，对于例子中的错误，可以把`eqeqeq`设置为`false`来避免这个问题。
 
 ```
 {
