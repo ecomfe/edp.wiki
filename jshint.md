@@ -60,7 +60,7 @@ bar/**
 |eqnull|忽略`== null`的警告，参考`eqeqeq`|true|允许`null == undefined`|
 |esnext|使用ES6的语法|false|太高级了，用不来|
 |evil|忽略时候eval时候的警告|false|遵循编码规范，禁止使用eval|
-|expr|不懂|true|不懂|
+|expr|suppresses warnings about the use of expressions where normally you would expect to see assignments or function calls.|true|不懂|
 |funcscope|忽略在内部作用域定义变量但是在外部作用域使用相关变量的警告|false|遵循编码规范|
 |globalstrict|忽略全局strict模式下面的警告|false|太高级了，用不来|
 |iterator|忽略使用`__iterator__`的警告|false|浏览器支持的问题|
