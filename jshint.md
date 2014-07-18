@@ -18,6 +18,32 @@ bar/**
 1. <http://jshint.com/docs/options/>
 2. <https://github.com/ecomfe/edp-lint/tree/master/lib/js/config.js>
 
+## 如何解决代码中出现的问题
+
+<http://www.jshint.com/docs/>
+
+### 忽略单行
+
+```
+var a = 10;    // jshint ignore:line
+```
+
+### 忽略多行
+
+```
+/* jshint ignore:start */
+var a = 10;
+var b = 20;
+/* jshint ignore:end */
+```
+
+### 文件内容的配置
+
+```
+/* jshint undef: true, unused: true */
+/* global MY_GLOBAL_1, MY_GLOBAL_2  */
+```
+
 ### Enforcing options
 
 通知jshint多检查一些内容，可能会输出很多警告.
