@@ -4,8 +4,6 @@ edp jshint是在jshint的基础上，基于我们的[JavaScript编码规范](htt
 
 最常用的方式就是直接调用`edp jshint`，此时会递归的扫描当前目录下面的所有的js文件（忽略output, test, node_modules目录），然后依次检查得到的js文件。
 
-如果需要修改默认的参数配置，可以在执行目录下面添加`.jshintrc`，参数的内容参考下表即可。
-
 如果想要忽略某些文件，可以在执行目录下面添加`.jshintignore`，文件的内容类似`.gitignore`，例如：
 
 ```
@@ -37,12 +35,28 @@ var b = 20;
 /* jshint ignore:end */
 ```
 
-### 文件内容的配置
+### 文件内自定义的配置
 
 ```
 /* jshint undef: true, unused: true */
 /* global MY_GLOBAL_1, MY_GLOBAL_2  */
 ```
+
+### .jshintrc
+
+如果代码中多个文件大量出现重复的错误，比如：`Expected '===' and instead saw '=='.`，但是又不想每个文件都去修改的话，可以
+通过在项目目录下面添加一个.jshintrc的配置文件，把`eqeqeq`设置为`false`来避免这个问题。
+
+```
+{
+    "eqeqeq": false
+}
+```
+
+不过需要注意的是，如果没有特殊的原因，不建议去做自定义的配置，而是要尽量去修复edp jshint发现的问题。以下情况不属于特殊的原因：
+
+1. 排期紧，来不及修改
+2. 对功能没有影响，不需要修改
 
 ### Enforcing options
 
