@@ -56,7 +56,7 @@ Builtin Commands:
 默认安装的edp只有很少的几个命令，如果你想一次性的安装更多的命令，可以使用如下的方式：
 
 ```
-$ [sudo] npm i -g edp edp-buld edp-webserver edpx-bcs
+$ [sudo] npm i -g edp edp-build edp-webserver edpx-bcs
 ```
 
 安装成功之后，执行`edp -v`就可以看到安装的Package了。
