@@ -432,7 +432,7 @@ replacements: [
 
 #### VariableSubstitution
 
-将文本文件里`{edp-variable:variableName}`相应部分替换成相应`variableName`的值。通常用于为页面的资源引用附加版本号。
+将文本文件里`{edp-variable:{variableName}}`相应部分替换成相应`variableName`的值。通常用于为页面的资源引用附加版本号。
 
 ```javascript
 new VariableSubstitution({
@@ -444,7 +444,7 @@ new VariableSubstitution({
 
 /* 
 html里：
-<link rel="stylesheet" href="main.css?{edp-variable:version}">
+<link rel="stylesheet" href="main.css?{edp-variable:{version}}">
 会被替换成：
 <link rel="stylesheet" href="main.css?1.0.0">
 */
