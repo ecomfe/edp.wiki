@@ -59,6 +59,6 @@ $ git push origin 1.0/release 1.0.0   # 创建1.0.0这个tag
 
 #### 关于文档
 
-当发布版本的时候，如果代码中存在`jsduck/config.json`这个文件，会自动调用`jsduck --config=jsduck/config.json`，把生成好的`doc/api`文档发布到 <http://ecomfe.github.io/api> 上面去。
+当发布版本的时候，如果代码中存在`jsduck/config.json`这个文件，会自动调用`jsduck --config=jsduck/config.json`，把生成好的`doc/api`文档发布到 <http://ecomfe.github.io/api> 上面去（这个页面还比较难看，希望有志之士帮忙美化）。
 
 关于jsduck应该如何使用，可以参考 <https://github.com/ecomfe/er> 或者 <https://github.com/ecomfe/esui> 中代码的注释和相关的配置。
