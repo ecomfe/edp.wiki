@@ -46,7 +46,7 @@ $ git push origin 1.0/release 1.0.0   # 创建1.0.0这个tag
 
 #### dist-tag
 
-当调用`npm publish`发布版本成功之后，会自动更新一个叫做`dist-tag`的字段，默认是`latest`。
+当Web Hook调用`npm publish`发布版本成功之后，会自动更新一个叫做`dist-tag`的字段，默认是`latest`。
 
 ![image](https://cloud.githubusercontent.com/assets/104052/3821232/3bcfdfe6-1d08-11e4-9cc6-c47e552c90e9.png)
 
