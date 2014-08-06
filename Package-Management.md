@@ -34,12 +34,23 @@ underscore.string     firede     2.3.1      2013-06-20 05:17
 
 在开发自己的`项目`时，如果想使用一些package，可以通过edp的`import`命令：`edp import <package>`，进行导入。导入包时，其依赖包也会被一并导入。
 
-导入的包将存放在`项目`的`dep`目录下，`dep/packages.manifest`文件存放的是已导入包列表。`dep`和`dep/packages.manifest`不建议手工修改，避免未来升级时可能会造成已修改部分忽略。下面的资料是[我们认为合理的前端项目的目录组织方式](https://github.com/ecomfe/spec/blob/master/directory.md)。
+导入的包将存放在`项目`的`dep`目录下，下面的资料是[我们认为合理的前端项目的目录组织方式](https://github.com/ecomfe/spec/blob/master/directory.md)。
 
-如果通过edp提供的[项目管理功能](Project-Manage)来管理`项目`，可以在项目目录下的任何一个子目录中运行`edp import`。否则，请在`项目根目录`下运行`edp import`。
+如果通过edp提供的[项目管理功能](Project-Management)来管理`项目`，可以在项目目录下的任何一个子目录中运行`edp import`。否则，请在`项目根目录`下运行`edp import`。
 
-通过edp提供的[项目管理功能](Project-Manage)来管理`项目`，导入包时将自动更新`html`文件中的加载器配置`require.config({...})`中的`packages`项。否则，在导入包后需要手工更新自己项目中的加载器配置。
+通过edp提供的[项目管理功能](Project-Management)来管理`项目`，导入包时将自动更新`html`文件中的加载器配置`require.config({...})`中的`packages`项。否则，在导入包后需要手工更新自己项目中的加载器配置。
 
+如果不想更新某些`html`文件中的`require.config({...})`的配置信息，可以添加：
+
+```html
+<!--edp:{"loaderAutoConfig": false}-->
+```
+
+如果只想要更新`packages`的配置信息，但是不想更新`baseUrl`，可以添加：
+
+```html
+<!--edp:{"preserveBaseUrl": true}-->
+```
 
 #### 导入包的最新版
 
