@@ -29,6 +29,8 @@
 
 如果要发布正式版1.0.0，一般来说，之前应该会发布1.0.0-alpha.1, 1.0.0-beta.1, 1.0.0-rc.1这些版本来进行测试，如果测试通过了，最后再发布1.0.0。
 
+注意版本号是`1.0.0`，不是`v1.0.0`。
+
 #### 打TAG
 
 发布版本对应的就是创建TAG这个操作，因为上面我们已经配置好了Web Hook，当它收到`Create Tag Event`之后，会自动把TAG上面的代码同步到本地，然后自动调用`npm publish`发布到 <http://edp-registry.baidu.com>，如果一切正常的话，其实可以在这里看到发布的进度 <http://jx-vs-fe00.jx.baidu.com:8080/job/prj_publish-package/>。
