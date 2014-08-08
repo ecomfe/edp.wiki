@@ -1,4 +1,4 @@
-edp jshint是在jshint的基础上，基于我们的[JavaScript编码规范](https://github.com/ecomfe/spec/blob/master/javascript-code-style.md)，配置了一些默认的参数，方便检查代码中可能存在的隐患。
+edp jshint是在jshint和node-jscs的基础上，基于我们的[JavaScript编码规范](https://github.com/ecomfe/spec/blob/master/javascript-code-style.md)，配置了一些默认的参数，方便检查代码中可能存在的隐患。
 
 ## 使用方式
 
@@ -13,10 +13,33 @@ bar/**
 
 ## 默认参数介绍
 
+### jshint
+
 1. <http://jshint.com/docs/options/>
 2. <https://github.com/ecomfe/edp-lint/tree/master/lib/js/config.js>
 
-## 如何解决代码中出现的问题
+### jscs
+
+1. <https://github.com/mdevils/node-jscs>
+2. <https://github.com/ecomfe/edp-lint/tree/master/lib/js/jscsrc.json>
+
+## 如何解决jscs给出的warning
+
+因为jscs大部分给出的是关于代码风格的问题，所以建议没有特殊情况的话，还是全部都修复掉。如果感觉人肉修复的工作量太大，可以期待 [edp fixjs](https://github.com/ecomfe/edp/issues/273) 的发布吧（发布日期待定）。
+
+如果的确是不需要修复，可以在**项目目录**下面添加一个.jscsrc文件，覆盖默认的配置，从而避免一些warning的出现，例如：
+
+```
+{
+    "requireDotNotation": null,     // a['b'] 和 a.b 都是允许的
+    "validateLineBreaks": null,     // 不检查换行 LF CRLF 都是允许的
+    "safeContextKeyword": null      // var anything = this 都是允许的
+}
+```
+
+需要注意的是，覆盖默认配置的时候，如果不想要某条检查的规则，需要设置为`null`，其它类型的值都是不合法的。
+
+## 如何解决jshint给出的warning
 
 <http://www.jshint.com/docs/>
 
@@ -45,13 +68,33 @@ var b = 20;
 ### .jshintrc
 
 如果代码中多个文件大量出现重复的错误，比如：`Expected '===' and instead saw '=='.`，但是又不想每个文件都去修改的话，可以
-通过在项目目录下面添加一个.jshintrc的配置文件，对于例子中的错误，可以把`eqeqeq`设置为`false`来避免这个问题。
+通过在**项目目录**下面添加一个.jshintrc的配置文件，对于例子中的错误，可以把`eqeqeq`设置为`false`来避免这个问题。
 
 ```
 {
     "eqeqeq": false
 }
 ```
+
+---
+
+1.0.3版本的时候升级了一下jshint的依赖，从原来的jshint修改为自己维护的edp-jshint。主要的改动是给jshint新增了一个配置项：`camelcaseignore`
+
+也就是当 `camelcase:true` 的时候，可以对一些变量增加白名单，避免warning的出现。例如：
+
+    "camelcaseignore": [
+        "var_args",
+        "zhidao_native",
+        "/(opt|FLAGS|ECMA|ESL|BAIDU)_/"
+    ]
+
+这种用法常见的场景是这样子的：
+predef里面定义了一些第三方提供的全局变量，例如：”predef”: [ “BAIDU_DUP_define”, “ECMA_define” ]
+
+代码中直接调用`BAIDU_DUP_define()`或者`ECMA_define()`会有warning提示，为了规避这个问题，可以把
+它们放到 `camelcaseignore` 里面去。
+
+---
 
 不过需要注意的是，如果没有特殊的原因，不建议去做自定义的配置，而是要尽量去修复edp jshint发现的问题。以下情况不属于特殊的原因：
 
@@ -127,5 +170,6 @@ var b = 20;
 |wsh|ActiveXObject,XDomainRequest等等|true|不解释|
 |nonstandard|escape,unescape等等|true|不解释|
 |jquery|$,jQuery等等|true|不解释|
+|jasmine|it,describe等等|true|不解释|
 
 couch,dojo,mootools,node,phantom,prototypejs,rhino,worker 默认是false，如果需要的话，可以在项目的`.jshintrc`文件中设置为true。
