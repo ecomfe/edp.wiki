@@ -18,7 +18,7 @@ EDP允许用户自定义自己的扩展。当默认提供的工具无法完全�
 - [对项目进行打包构建](./Build)
 - [了解项目构建中的处理器](./Build-Processors)
 - [单元测试](./Test)
-- [对前端代码进行静态检测](./Lint)
+- [对前端代码进行静态检测](./jshint)
 - [使用WebServer进行调试](./WebServer)
 - [扩展自己的EDP命令](./Edp-Commands#user-commands)
 - [诊断工具](./Doctor)
