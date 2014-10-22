@@ -48,9 +48,9 @@ module.exports = {
 
     // list of files to exclude
     exclude: [
-      
+
     ],
-    
+
     // configure the reporter
     coverageReporter: {
       type : 'text|html',
@@ -94,7 +94,7 @@ module.exports = {
  - EDP-TEST 配置项相对 `Karma` 要精简许多，如果之前使用过旧版自动生成，建议使用新版生成覆盖。
  - `files` 的配置只有 `string` 类型，不兼容 `Karma` 的 `Object` 类型，解决办法是只使用 `pattern`，如果配置了 `include: false`，直接移除该规则即可。
  - `browser` 配置的 `PhantomJS`，现在对应为 `Phantom`。
- - 目前使用的 `Jasmine` 为 **1.3.1** 版本。
+ - 目前使用的 `Jasmine` 为 **1.3.1** 和 **2.0.0** 版本，默认为 **1.3.1**，`frameworks`配置中使用`jasmine2`时使用 **2.0.0**。
 
 ### 相关资料
 
