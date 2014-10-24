@@ -1,4 +1,4 @@
-edp jshint是在jshint和node-jscs的基础上，基于我们的[JavaScript编码规范](https://github.com/ecomfe/spec/blob/master/javascript-code-style.md)，配置了一些默认的参数，方便检查代码中可能存在的隐患。
+edp jshint是在jshint和node-jscs的基础上，基于我们的[JavaScript编码规范](https://github.com/ecomfe/spec/blob/master/javascript-style-guide.md)，配置了一些默认的参数，方便检查代码中可能存在的隐患。
 
 ## 使用方式
 
