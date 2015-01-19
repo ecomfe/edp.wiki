@@ -33,7 +33,7 @@
 
 #### 打TAG
 
-发布版本对应的就是创建TAG这个操作，因为上面我们已经配置好了Web Hook，当它收到`Create Tag Event`之后，会自动把TAG上面的代码同步到本地，然后自动调用`npm publish`发布到 <http://edp-registry.baidu.com>，如果一切正常的话，其实可以在这里看到发布的进度 <http://jx-vs-fe00.jx.baidu.com:8080/job/prj_publish-package/>。
+发布版本对应的就是创建TAG这个操作，因为上面我们已经配置好了Web Hook，当它收到`Create Tag Event`之后，会自动把TAG上面的代码同步到本地，然后自动调用`npm publish`发布到 <http://edp-registry.baidu.com>，如果一切正常的话，其实可以在这里看到发布的进度 <http://cp01-lijiu05-40.cp01.baidu.com:8080/job/prj_publish-package/>。
 
 例如我要发布1.0.0版本了，一般来说是这样子操作的：
 
