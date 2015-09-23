@@ -101,37 +101,24 @@ module.exports = {
  ```javascript
 // edp-webserver-config.js 关键代码行有注释
 
-var BABEL_OPTIONS = {
-    loose: 'all',
-    // 指定生成 AMD 的模块
-    modules: 'amd',
-    compact: false,
-    ast: false,
-    blacklist: ['strict'],
-    externalHelpers: true,
-    // 生成 sourcemap
-    sourceMaps: true
-};
-
 exports.getLocations = function () {
     return [
         {
-            // 标识为需预处理的源码
+            // 标识为需预处理的源码，edp-test 会对测试结果使用 sourcemap 映射源码
             key: 'source',
             location: /^\/src\/.+\.js(\?.+)?/,
             handler: [
                 file(),
-                function compileBabel(context) {
-                    if (context.status !== 200) {
-                        return;
-                    }
 
-                    var code = context.content;
-                    var babelResult = require('babel').transform(code, BABEL_OPTIONS);
-                    // sourcemap 数据透传
-                    context.map = babelResult.map;
-                    context.content = babelResult.code;
-                }
+                babel({
+                  loose: 'all',
+
+                  // 指定生成 AMD 的模块，edp-test 不支持非 AMD 模块的测试
+                  modules: 'amd',
+                  compact: false,
+                  ast: false,
+                  blacklist: ['strict'],
+              })
             ]
         },
         {
