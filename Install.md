@@ -20,10 +20,10 @@ $ [sudo] cnpm i -g edp
 
 #### 使用内网npm镜像来安装
 
-内网的npm镜像是<http://npm.internal.baidu.com>，如果在公司内网的话，使用这个镜像安装起来会很快。
+内网的npm镜像是<http://registry.npm.baidu.com>，如果在公司内网的话，使用这个镜像安装起来会很快。
 
 ```
-$ npm config set registry http://npm.internal.baidu.com
+$ npm config set registry http://registry.npm.baidu.com
 $ [sudo] npm i -g edp edp-build edp-webserver
 ```
 
